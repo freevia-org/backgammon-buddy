@@ -17,20 +17,25 @@ from its `toolchain: stable` input (the ref name no longer selects it).
 
 ## `ci.yml` — test jobs
 
-All CI jobs except `online` can start independently; `online` waits on `rules`.
+Every CI job starts independently; nothing `needs:` anything else, so the run
+takes as long as its slowest leg. Long suites are split into shards so no single
+leg dominates.
 
 | Job | Runner | What it does |
 |---|---|---|
 | `release-preflight` | I5 Linux (`local`) or GitHub-hosted Ubuntu 24.04 (`hosted`) | Offline model/Rust-notice hashes and synthetic artifact/profile/build-number validator tests. |
-| `packages` | I5 Linux or GitHub-hosted Ubuntu 24.04 | One job definition, **four matrix legs** — `backgammon_core`, `board_vision`, `lan_play`, `match_transport` — each `dart analyze --fatal-infos` + `dart test`. `fail-fast: false`, so a push that breaks two packages reports both. `lan_play` alone runs under its `-P ci` retry preset: it is the only suite that binds real sockets. |
-| `engine` | I5 Linux or GitHub-hosted Ubuntu 24.04 | `cargo fmt --check`, `cargo clippy -p aigammon_engine -- -D warnings`, `cargo build --release` and `cargo test --release` in `native/engine_shim`, then `engine_bindings` analyze, unit tests, and `dart test -P engine` against the freshly built `.so` with the production nets. |
-| `app` | I5 Linux or GitHub-hosted Ubuntu 24.04 | `flutter analyze` + `flutter test -x golden`. The goldens are excluded here on purpose and run in `goldens` instead; between the two jobs the app suite is covered whole. |
-| `goldens` | I5 Windows or GitHub-hosted Windows Server 2025 | `flutter test --tags golden`, on a **pinned** Flutter version. The golden PNGs are Windows-generated and the comparison is byte-for-byte, so the runner compares like with like rather than needing a tolerance wide enough to swallow a real regression. |
-| `rules` | I5 Linux or GitHub-hosted Ubuntu 24.04 | **Emulator leg 1**, and first: the `firestore.rules` mocha suite against a firestore-only emulator. Seconds. `online` `needs:` this, so a broken rules file goes red before four toolchains are installed. |
-| `online` | I5 Linux or GitHub-hosted Ubuntu 24.04 | `online_client` analyze + unit tests, then **emulator legs 2–4** inside one `firebase emulators:exec` (`firebase/ci-emulator-suites.sh`): the `online_client -P emulator` transport suite, the app's two-client E2E on the real-time listener path, and that same E2E once more with `AIGAMMON_E2E_LISTEN=0` so the polling fallback is actually exercised. The heaviest leg — Node + Java + Dart + Flutter. |
+| `packages` | I5 Linux or GitHub-hosted Ubuntu 24.04 | One job definition, one matrix leg per package — `backgammon_core`, `board_vision` (three shards; only the first analyzes), `lan_play`, `match_transport` — each `dart analyze --fatal-infos` + `dart test`. `fail-fast: false`, so a push that breaks two packages reports both. `lan_play` alone runs under its `-P ci` retry preset: it is the only suite that binds real sockets. |
+| `engine-lint` | I5 Linux or GitHub-hosted Ubuntu 24.04 | `cargo fmt --check` and `cargo clippy -p aigammon_engine -- -D warnings` in `native/engine_shim`, beside `engine` rather than in front of it. |
+| `engine` | I5 Linux or GitHub-hosted Ubuntu 24.04 | `cargo build --release` and `cargo test --release` in `native/engine_shim`, then `engine_bindings` analyze, unit tests, and `dart test -P engine` against the freshly built `.so` with the production nets. |
+| `app-analyze` | I5 Linux or GitHub-hosted Ubuntu 24.04 | `flutter analyze`, once, on its own short leg. |
+| `app` | I5 Linux or GitHub-hosted Ubuntu 24.04 | `flutter test -x golden`, in three shards (`--total-shards=3`). The goldens are excluded here on purpose and run in `goldens` instead; between the two jobs the app suite is covered whole. |
+| `goldens` | I5 Windows or GitHub-hosted Windows Server 2025 | `flutter test --tags golden` over only the files that call `matchesGoldenFile`, on a **pinned** Flutter version. The golden PNGs are Windows-generated and the comparison is byte-for-byte, so the runner compares like with like rather than needing a tolerance wide enough to swallow a real regression. |
+| `rules` | I5 Linux or GitHub-hosted Ubuntu 24.04 | **Emulator leg 1**, and first: the `firestore.rules` mocha suite against a firestore-only emulator. Seconds, so a broken rules file goes red within a minute. |
+| `online` | I5 Linux or GitHub-hosted Ubuntu 24.04 | `online_client` analyze + unit tests, then **emulator legs 2–4** inside one `firebase emulators:exec` (`firebase/ci-emulator-suites.sh`): the `online_client -P emulator` transport suite, the app's two-client E2E on the real-time listener path, and that same E2E once more with `AIGAMMON_E2E_LISTEN=0` so the polling fallback is actually exercised. The heaviest leg — Node + Java + Flutter (whose `dart` serves the Dart steps). |
 
 `firebase-tools` is pinned to the same exact version (`15.25.1`) in `rules` and
-`online`; the two must not drift onto different emulator versions.
+`online`; the two must not drift onto different emulator versions. Both cache
+the emulator JARs under a key named for that pin.
 
 All Flutter test and distribution jobs use **Flutter 3.44.8**, including the
 golden tests. Upgrade those pins together and regenerate goldens deliberately.
