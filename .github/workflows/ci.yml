@@ -289,8 +289,25 @@ jobs:
       # -x golden: the golden PNGs were generated on Windows and Linux
       # antialiasing drifts by <0.1%, so they run in the `goldens` job below on a
       # Windows runner instead. Between the two jobs the suite is covered whole.
-      - run: flutter test -x golden --total-shards=3 --shard-index=${{ matrix.index }}
+      #
+      # Sharded by FILE, not with `--total-shards`: package:test shards test
+      # cases, so every shard still compiled and loaded all 100+ files and a
+      # three-way split saved almost nothing. Every *_test.dart file lands in
+      # exactly one shard (sorted, then every third), and an empty shard fails.
+      - name: flutter test -x golden (file shard ${{ matrix.shard }}/3)
         working-directory: app
+        env:
+          SHARD_INDEX: ${{ matrix.index }}
+        run: |
+          set -euo pipefail
+          mapfile -t files < <(find test -name '*_test.dart' | LC_ALL=C sort |
+            awk -v n=3 -v i="$SHARD_INDEX" '(NR - 1) % n == i')
+          if [ "${#files[@]}" -eq 0 ]; then
+            echo "::error::App test shard $SHARD_INDEX has no test files"
+            exit 1
+          fi
+          echo "Shard $SHARD_INDEX: ${#files[@]} test files"
+          flutter test -x golden "${files[@]}"
 
   goldens:
     name: golden comparisons (windows)
