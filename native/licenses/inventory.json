@@ -1,12 +1,12 @@
 {
-  "cargo_lock_sha256": "fdfecf3df232b0d13278dadea07777bfb910c4c8ae6a2c3dcd331b95b23cc2d6",
+  "cargo_lock_sha256": "fa120c59da2c25ecb9cde8ed1d6e0ac94d5d097cb4f145d6ec4f9ebba7282eac",
   "targets": [
     "x86_64-pc-windows-gnu",
     "aarch64-linux-android",
     "armv7-linux-androideabi",
     "aarch64-apple-ios"
   ],
-  "notice_sha256": "c002ade16a1954b5d10e5d064dad037b550f05fd14cef2664f30e7825e592d51",
+  "notice_sha256": "d54f1a265aad382809cf24279c8a9a0d8225a9a752da7bdad170f8df2872b9af",
   "packages": [
     {
       "name": "adler2",
@@ -880,7 +880,7 @@
     },
     {
       "name": "serde_json",
-      "version": "1.0.151",
+      "version": "1.0.154",
       "license": "MIT OR Apache-2.0",
       "repository": "https://github.com/serde-rs/json",
       "license_text_sha256": [

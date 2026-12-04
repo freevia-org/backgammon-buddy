@@ -52,7 +52,7 @@ def locked_packages():
 
 def license_files(package):
     directory = Path(package["manifest_path"]).parent
-    files = [(str(p.relative_to(directory)), p) for p in sorted(directory.rglob("*"))
+    files = [(p.relative_to(directory).as_posix(), p) for p in sorted(directory.rglob("*"))
              if p.is_file() and re.match(r"^(licen[sc]e|copying|notice|copyright)([._-]|$)",
                                          p.name, re.IGNORECASE)]
     if not files and package["name"] == "nom-language":
