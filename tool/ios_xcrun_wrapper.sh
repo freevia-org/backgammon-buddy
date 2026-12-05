@@ -3,7 +3,6 @@
 # Give project builds their own external DerivedData; leave other xcrun tools
 # and xcodebuild queries without a scheme unchanged.
 set -euo pipefail
-: "${BGB_BUILD_TEMP:?Dedicated iOS build storage is required}"
 if [ "${1:-}" = xcodebuild ]; then
   project=false
   scheme=false
@@ -24,6 +23,7 @@ if [ "${1:-}" = xcodebuild ]; then
     exit 1
   fi
   if [ "$project" = true ] && [ "$scheme" = true ]; then
+    : "${BGB_BUILD_TEMP:?Dedicated iOS build storage is required}"
     shift
     exec /usr/bin/xcrun xcodebuild -derivedDataPath "$BGB_BUILD_TEMP/FlutterDerivedData" "$@"
   fi
