@@ -6,6 +6,7 @@ import fnmatch
 import hashlib
 from pathlib import Path
 import plistlib
+import re
 import subprocess
 import tempfile
 
@@ -24,9 +25,19 @@ def entitlement_matches(value, allowed):
     return value == allowed
 
 
+def verify_version(info, pubspec):
+    matches = re.findall(r'^version:\s*([0-9]+(?:\.[0-9]+){2})\+([0-9]+)\s*(?:#.*)?$',
+                         pubspec, re.MULTILINE)
+    if len(matches) != 1:
+        raise ValueError('Expected one release version+build in pubspec.yaml')
+    if (str(info['CFBundleShortVersionString']), str(info['CFBundleVersion'])) != matches[0]:
+        raise ValueError('IPA version/build does not match pubspec.yaml')
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('ipa', type=Path)
+    parser.add_argument('--pubspec', required=True, type=Path)
     parser.add_argument('--scratch', required=True, type=Path)
     parser.add_argument('--summary', required=True, type=Path)
     args = parser.parse_args()
@@ -40,6 +51,7 @@ def main():
             raise ValueError('IPA must contain exactly one application')
         app = apps[0]
         info = plistlib.loads((app / 'Info.plist').read_bytes())
+        verify_version(info, args.pubspec.read_text())
         bundle = info['CFBundleIdentifier']
         version = info['CFBundleShortVersionString']
         build = info['CFBundleVersion']
