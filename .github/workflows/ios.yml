@@ -566,6 +566,8 @@ jobs:
             --engine-profile "$FLUTTER_ENGINE_PROFILE" \
             --require-link-maps --require-symbol-files \
             "${TRANSPORT_ARGS[@]}"
+          python3 ../tool/audit_signed_ios_ipa.py "$IPA" \
+            --scratch "$BGB_BUILD_TEMP" --summary "$GITHUB_STEP_SUMMARY"
           echo "Built IPA: $IPA"
           echo "ipa_path=app/$IPA" >> "$GITHUB_OUTPUT"
 
