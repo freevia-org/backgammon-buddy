@@ -168,13 +168,26 @@ Runs on the Mac mini with Xcode **27.2** by default, or on the pinned
 (`XCODE_VERSION` in `ios.yml`; Rust cross-compilation to `aarch64-apple-ios`
 and the Xcode build both need macOS). Bump the image and Xcode together.
 
-On the Mac mini each run gets a private directory on the external work volume
-(`tool/prepare_ios_runner_storage.py`). The job's final step deletes its heavy
-outputs (engine checkout, app and GNUbg builds); the Cargo and pub directories
-stay for the cache actions' post steps and are pruned by the next run's storage
-preparation once a day old. A cleanup step also removes the signing keychain
-and the installed provisioning profile after export, including when the run
-fails or is cancelled.
+On the Mac mini each run gets a private directory under
+`/Volumes/MacMini Work/Tmp` (`tool/prepare_ios_runner_storage.py`). The job's
+final step removes that run's scratch, including Cargo and pub directories;
+their post-job caches are disabled on this runner. It does not prune other
+runs or shared caches. Xcode intermediates and module caches also live in that
+run directory, so dependency scans cannot reuse paths to deleted earlier runs.
+A cleanup step removes the signing keychain and installed provisioning profile
+after export, including when the run fails or is cancelled.
+
+The Mac mini requires a pre-provisioned, verified persistent Flutter engine
+cache under `/Volumes/MacMini Work/engine-cache/backgammon-buddy-ios`.
+The cache key includes the pinned Flutter and engine revisions, SDK versions,
+architecture, engine build script, cache verifier and patches. Master reads
+only the master scope; other refs can read their own scope or master. Every hit
+is checked against its recorded output hashes, pinned source tree and patch.
+If the key is missing or verification fails, the Mac job stops before cloning
+or deleting anything. Cache provisioning is a separate, controlled operation;
+do not copy an untrusted branch cache into the master scope. Changes to keyed
+inputs require a newly provisioned matching entry. GitHub-hosted runs retain
+the existing build-from-source behavior.
 
 1. Checks out with `submodules: recursive` (the engine needs `native/wildbg`).
 2. Installs the Rust `aarch64-apple-ios` target and builds the engine staticlib:

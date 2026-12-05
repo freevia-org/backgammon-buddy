@@ -63,8 +63,9 @@ set_engine_paths
 #
 # Each entry records SHA-256 digests of the engine outputs the app build uses,
 # checked before every reuse; the engine patch must also still reverse-apply to
-# the cached source. An entry that fails either check is ignored (and removed
-# when it is in this run's own scope) and the engine is built from source. The
+# the cached source. An entry that fails either check is left untouched. On
+# the Mac mini, a cache miss fails closed rather than checking out a new engine
+# tree for each run. The
 # profile below records whether the engine came from the cache, and the same
 # revision, tree and patch checks run on both paths.
 # ---------------------------------------------------------------------------
@@ -72,6 +73,10 @@ ENGINE_CACHE_STATE=disabled
 ENGINE_CACHE_KEY=
 ENGINE_CACHE_ENTRY=
 ENGINE_CACHE_ROOT="${BGB_ENGINE_CACHE_DIR:-}"
+if [ "${BGB_REQUIRE_ENGINE_CACHE:-false}" = true ] && [ -z "$ENGINE_CACHE_ROOT" ]; then
+  echo '::error::The Mac mini requires a persistent Flutter engine cache directory.'
+  exit 1
+fi
 # Derived from the ref this run builds, never taken from the environment.
 if [ "${GITHUB_REF:-}" = refs/heads/master ]; then
   ENGINE_CACHE_SCOPE=master
@@ -92,52 +97,15 @@ engine_cache_key() {
     # Everything in this repository that shapes the engine build.
     (cd "$GITHUB_WORKSPACE" && shasum -a 256 \
       tool/build_flutter_ios_engine.sh \
+      tool/ios_engine_cache.sh \
       tool/ios_sdk_stub_overlay.py \
       tool/patches/flutter-ios-commoncrypto-cache-hash.patch \
       tool/patches/depot-tools-gsutil-vpython-absolute.patch)
   } | shasum -a 256 | awk '{print $1}'
 }
 
-# Digests of the engine outputs that `flutter build ios --local-engine` and the
-# checks below read, relative to engine/src/out.
-engine_output_digests() {
-  (
-    cd "$ENGINE_SOURCE/out"
-    {
-      find ios_release host_release_arm64 -maxdepth 1 -type f \
-        ! -name '.ninja_log' ! -name '.ninja_deps'
-      find ios_release/Flutter.xcframework -type f
-      find ios_release -maxdepth 1 -type d -name 'flutter_patched_sdk*' \
-        -exec find {} -type f \;
-      echo ios_release/clang_arm64/gen_snapshot
-      echo host_release_arm64/gen/const_finder.dart.snapshot
-    } | LC_ALL=C sort -u | while IFS= read -r file; do
-      shasum -a 256 "$file"
-    done
-  )
-}
-
-remove_tree() {
-  chmod -R u+w "$1" 2>/dev/null || true
-  rm -rf "$1"
-}
-
-engine_cache_try() {
-  local entry="$1" writable="$2"
-  [ -f "$entry/complete" ] || return 1
-  if (cd "$entry/flutter-engine-source/engine/src/out" &&
-        shasum -a 256 --check --status "$entry/outputs.sha256") &&
-     [ "$(cat "$entry/depot_tools_revision")" = "$DEPOT_TOOLS_REVISION" ] &&
-     git -C "$entry/flutter-engine-source/engine/src/flutter" apply --reverse --check "$ENGINE_PATCH" &&
-     [ -f "$entry/sdk-stub-overlay.json" ]; then
-    return 0
-  fi
-  echo "::warning::Cached Flutter engine at $entry failed verification; building from source."
-  if [ "$writable" = true ]; then
-    remove_tree "$entry"
-  fi
-  return 1
-}
+# shellcheck source=tool/ios_engine_cache.sh
+source "$GITHUB_WORKSPACE/tool/ios_engine_cache.sh"
 
 if [ -n "$ENGINE_CACHE_ROOT" ]; then
   ENGINE_CACHE_KEY="$(engine_cache_key)"
@@ -148,9 +116,7 @@ if [ -n "$ENGINE_CACHE_ROOT" ]; then
     CANDIDATES="$CANDIDATES master"
   fi
   for scope in $CANDIDATES; do
-    writable=false
-    if [ "$scope" = "$ENGINE_CACHE_SCOPE" ]; then writable=true; fi
-    if engine_cache_try "$ENGINE_CACHE_ROOT/$scope/$ENGINE_CACHE_KEY" "$writable"; then
+    if engine_cache_try "$ENGINE_CACHE_ROOT/$scope/$ENGINE_CACHE_KEY"; then
       ENGINE_CACHE_STATE=hit
       ENGINE_CACHE_ENTRY="$ENGINE_CACHE_ROOT/$scope/$ENGINE_CACHE_KEY"
       break
@@ -158,10 +124,13 @@ if [ -n "$ENGINE_CACHE_ROOT" ]; then
   done
 fi
 
+if [ -n "$ENGINE_CACHE_ROOT" ] && [ "$ENGINE_CACHE_STATE" != hit ]; then
+  echo "::error::No verified persistent Flutter engine cache matches $ENGINE_CACHE_KEY for $ENGINE_CACHE_SCOPE; provision that cache before running this Mac mini job. No source checkout was started."
+  exit 1
+fi
+
 if [ "$ENGINE_CACHE_STATE" = hit ]; then
   echo "Reusing the verified Flutter engine build at $ENGINE_CACHE_ENTRY"
-  # Keeps the entry from being pruned as unused.
-  touch "$ENGINE_CACHE_ENTRY" "$ENGINE_CACHE_ENTRY/complete"
   FLUTTER_SOURCE="$ENGINE_CACHE_ENTRY/flutter-engine-source"
   set_engine_paths
   SDK_OVERLAY_JSON="$ENGINE_CACHE_ENTRY/sdk-stub-overlay.json"
@@ -204,6 +173,10 @@ verify_engine_checkout() {
   # separate Git repository. Compare the subtree trees at both pinned commits.
   # A cached checkout already holds that commit from its first build.
   if ! git -C "$FLUTTER_SOURCE" cat-file -e "$ENGINE_REVISION^{commit}" 2>/dev/null; then
+    if [ "$ENGINE_CACHE_STATE" = hit ]; then
+      echo "Cached engine is missing pinned engine commit $ENGINE_REVISION; refusing to modify the shared cache." >&2
+      exit 1
+    fi
     retry git -C "$FLUTTER_SOURCE" fetch --depth=1 origin "$ENGINE_REVISION"
   fi
   ENGINE_SOURCE_TREE_SHA="$(git -C "$FLUTTER_SOURCE" rev-parse "$FRAMEWORK_REVISION:engine")"
@@ -315,41 +288,7 @@ if [ "$ENGINE_CACHE_STATE" != hit ]; then
     flutter/impeller/compiler:impellerc \
     flutter/impeller/tessellator:tessellator_shared
 
-  # Keep the finished engine for the next run with the same inputs. A rename on
-  # the same volume, so it costs nothing; the digests are taken before the move.
-  if [ "$ENGINE_CACHE_STATE" = miss ]; then
-    SCOPE_DIR="$ENGINE_CACHE_ROOT/$ENGINE_CACHE_SCOPE"
-    mkdir -p "$SCOPE_DIR"
-    chmod 700 "$ENGINE_CACHE_ROOT" "$SCOPE_DIR"
-    # One entry per scope: drop older keys, and drop other branches' scopes
-    # once they have gone unused for three days. A day's margin keeps a run
-    # that is still building from losing its entry.
-    find "$SCOPE_DIR" -mindepth 1 -maxdepth 1 ! -name "$ENGINE_CACHE_KEY" -mtime +0 -print |
-      while IFS= read -r old; do echo "Pruning cached engine $old"; remove_tree "$old"; done
-    find "$ENGINE_CACHE_ROOT" -mindepth 1 -maxdepth 1 -name 'ref-*' -mtime +2 -print |
-      while IFS= read -r old; do echo "Pruning cached engine scope $old"; remove_tree "$old"; done
-    ENTRY="$SCOPE_DIR/$ENGINE_CACHE_KEY"
-    STAGING="$SCOPE_DIR/.staging-$ENGINE_CACHE_KEY-$$"
-    if [ ! -e "$ENTRY" ]; then
-      mkdir "$STAGING"
-      engine_output_digests > "$STAGING/outputs.sha256"
-      echo "$DEPOT_TOOLS_REVISION" > "$STAGING/depot_tools_revision"
-      cp "$SDK_OVERLAY_JSON" "$STAGING/sdk-stub-overlay.json"
-      mv "$FLUTTER_SOURCE" "$STAGING/flutter-engine-source"
-      touch "$STAGING/complete"
-      if mv "$STAGING" "$ENTRY" 2>/dev/null; then
-        ENGINE_CACHE_ENTRY="$ENTRY"
-      else
-        # Another run stored the same key first; keep using this run's copy.
-        ENGINE_CACHE_ENTRY="$STAGING"
-      fi
-      FLUTTER_SOURCE="$ENGINE_CACHE_ENTRY/flutter-engine-source"
-      set_engine_paths
-      SDK_OVERLAY_JSON="$ENGINE_CACHE_ENTRY/sdk-stub-overlay.json"
-      ENGINE_CACHE_STATE=stored
-      echo "Stored this Flutter engine build in the cache at $ENGINE_CACHE_ENTRY"
-    fi
-  fi
+
 else
   # The host GN output links the Flutter SDK's Dart SDK; point it at this
   # run's SDK, whose version and engine stamp were checked above.
@@ -357,7 +296,10 @@ else
     echo "Cached host GN output has no dart-sdk link: $HOST_OUT/dart-sdk" >&2
     exit 1
   fi
-  ln -sfn "$DART_SDK" "$HOST_OUT/dart-sdk"
+  if [ "$(cd "$HOST_OUT/dart-sdk" && pwd -P)" != "$(cd "$DART_SDK" && pwd -P)" ]; then
+    echo "Cached host Dart SDK link does not match the pinned Flutter SDK; refusing to modify the shared cache." >&2
+    exit 1
+  fi
 fi
 
 
