@@ -148,6 +148,9 @@ jobs:
           targets: aarch64-apple-ios
 
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        # Post-job cache saves run after scratch cleanup. Do not retain a
+        # finished Mac mini job's private Cargo target directory for them.
+        if: inputs.runner != 'macmini' || github.event_name != 'workflow_dispatch'
         with:
           workspaces: native/engine_shim
           shared-key: ios-deployment-target-15
@@ -183,6 +186,7 @@ jobs:
           channel: stable
           flutter-version: 3.44.8
           cache: true
+          pub-cache: ${{ inputs.runner == 'macmini' && github.event_name == 'workflow_dispatch' && 'false' || 'true' }}
 
       - name: Flutter pub get
         working-directory: app
@@ -222,7 +226,13 @@ jobs:
             ~/Library/Developer/Xcode/DerivedData/Runner-*/SourcePackages
           key: spm-${{ runner.os }}-${{ runner.arch }}-xcode${{ env.XCODE_VERSION }}-${{ hashFiles('app/ios/Runner.xcworkspace/xcshareddata/swiftpm/Package.resolved', 'app/ios/Runner.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved') }}
 
+      # On the Mac mini the finished engine is kept on the work volume and
+      # reused while its inputs are unchanged (see the cache notes in the
+      # script). Hosted runners always build it from source.
       - name: Build Flutter iOS engine with Apple OS TLS only
+        env:
+          BGB_ENGINE_CACHE_DIR: ${{ inputs.runner == 'macmini' && github.event_name == 'workflow_dispatch' && '/Volumes/MacMini Work/engine-cache/backgammon-buddy-ios' || '' }}
+          BGB_REQUIRE_ENGINE_CACHE: ${{ inputs.runner == 'macmini' && github.event_name == 'workflow_dispatch' }}
         run: bash tool/build_flutter_ios_engine.sh
 
       # Unsigned build — always runs, and is the gate for a GREEN job. Same
@@ -237,6 +247,7 @@ jobs:
       - name: Build unsigned .app
         working-directory: app
         env:
+          USE_MAC_MINI: ${{ inputs.runner == 'macmini' && github.event_name == 'workflow_dispatch' }}
           FB_PROJECT: ${{ vars.AIGAMMON_FIREBASE_PROJECT }}
           FB_API_KEY: ${{ vars.AIGAMMON_FIREBASE_API_KEY }}
           FB_SENDER_ID: ${{ vars.AIGAMMON_FIREBASE_SENDER_ID }}
@@ -244,6 +255,19 @@ jobs:
           # distribution and telemetry, so there is no second secret for it.
           FB_IOS_APP_ID: ${{ github.ref == 'refs/heads/master' && secrets.FIREBASE_IOS_APP_ID || '' }}
         run: |
+          if [ "$USE_MAC_MINI" = 'true' ]; then
+            # Flutter passes FLUTTER_XCODE_* as xcodebuild settings. Xcode's
+            # default DerivedData survives on the self-hosted runner and its
+            # dependency scans can refer to an earlier run's deleted app/build.
+            # Keep intermediates and module caches private to this run while
+            # retaining the separately managed SwiftPM source cache.
+            : "${BGB_BUILD_TEMP:?Dedicated iOS build storage is required}"
+            export FLUTTER_XCODE_OBJROOT="$BGB_BUILD_TEMP/FlutterBuildIntermediates"
+            export FLUTTER_XCODE_SYMROOT="$BGB_BUILD_TEMP/FlutterBuildProducts"
+            export FLUTTER_XCODE_MODULE_CACHE_DIR="$BGB_BUILD_TEMP/FlutterModuleCache"
+            export FLUTTER_XCODE_CLANG_MODULE_CACHE_PATH="$BGB_BUILD_TEMP/FlutterClangModuleCache"
+            export FLUTTER_XCODE_SWIFT_MODULECACHE_PATH="$BGB_BUILD_TEMP/FlutterSwiftModuleCache"
+          fi
           DEFINES=""
           if [ -n "$FB_PROJECT" ] && [ -n "$FB_API_KEY" ]; then
             DEFINES="--dart-define=AIGAMMON_FIREBASE_PROJECT=$FB_PROJECT --dart-define=AIGAMMON_FIREBASE_API_KEY=$FB_API_KEY"
@@ -468,13 +492,13 @@ jobs:
           set -euo pipefail
 
           # --- Keychain: import the distribution certificate ---
-          KEYCHAIN="$RUNNER_TEMP/aigammon-signing.keychain-db"
+          KEYCHAIN="$BGB_BUILD_TEMP/aigammon-signing.keychain-db"
           KEYCHAIN_PW="$(openssl rand -base64 24)"
           security create-keychain -p "$KEYCHAIN_PW" "$KEYCHAIN"
           security set-keychain-settings -lut 21600 "$KEYCHAIN"
           security unlock-keychain -p "$KEYCHAIN_PW" "$KEYCHAIN"
-          echo "$IOS_CERT_P12_BASE64" | base64 --decode > "$RUNNER_TEMP/cert.p12"
-          security import "$RUNNER_TEMP/cert.p12" -k "$KEYCHAIN" -P "$IOS_CERT_PASSWORD" \
+          echo "$IOS_CERT_P12_BASE64" | base64 --decode > "$BGB_BUILD_TEMP/cert.p12"
+          security import "$BGB_BUILD_TEMP/cert.p12" -k "$KEYCHAIN" -P "$IOS_CERT_PASSWORD" \
             -T /usr/bin/codesign -T /usr/bin/security
           security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$KEYCHAIN_PW" "$KEYCHAIN"
           # Prepend our keychain to the search list so codesign finds the identity.
@@ -485,19 +509,19 @@ jobs:
           # --- Install the provisioning profile & read its metadata ---
           PROFILE="$IOS_PROVISIONING_PROFILE_BASE64"
           if [ "$EXPORT_METHOD" = 'app-store-connect' ]; then PROFILE="$IOS_APP_STORE_PROFILE_BASE64"; fi
-          echo "$PROFILE" | base64 --decode > "$RUNNER_TEMP/profile.mobileprovision"
-          PLIST="$RUNNER_TEMP/profile.plist"
-          security cms -D -i "$RUNNER_TEMP/profile.mobileprovision" > "$PLIST"
-          python3 ../tool/ios_export_options.py "$PLIST" "$RUNNER_TEMP/ExportOptions.plist" --method "$EXPORT_METHOD"
+          echo "$PROFILE" | base64 --decode > "$BGB_BUILD_TEMP/profile.mobileprovision"
+          PLIST="$BGB_BUILD_TEMP/profile.plist"
+          security cms -D -i "$BGB_BUILD_TEMP/profile.mobileprovision" > "$PLIST"
+          python3 ../tool/ios_export_options.py "$PLIST" "$BGB_BUILD_TEMP/ExportOptions.plist" --method "$EXPORT_METHOD"
           UUID="$(/usr/libexec/PlistBuddy -c 'Print :UUID' "$PLIST")"
           PROFILE_NAME="$(/usr/libexec/PlistBuddy -c 'Print :Name' "$PLIST")"
           TEAM_ID="$(/usr/libexec/PlistBuddy -c 'Print :TeamIdentifier:0' "$PLIST")"
           PROFILES_DIR="$HOME/Library/MobileDevice/Provisioning Profiles"
           mkdir -p "$PROFILES_DIR"
-          cp "$RUNNER_TEMP/profile.mobileprovision" "$PROFILES_DIR/$UUID.mobileprovision"
+          cp "$BGB_BUILD_TEMP/profile.mobileprovision" "$PROFILES_DIR/$UUID.mobileprovision"
           # Recorded for the cleanup step; a file rather than a step output so
           # the (masked) UUID never has to leave this job's temp directory.
-          printf '%s\n' "$PROFILES_DIR/$UUID.mobileprovision" > "$RUNNER_TEMP/installed-profile-path"
+          printf '%s\n' "$PROFILES_DIR/$UUID.mobileprovision" > "$BGB_BUILD_TEMP/installed-profile-path"
 
           # Register all three with the runner's log scrubber BEFORE anything
           # can print them. These are derived from a SECRET (the base64
@@ -521,7 +545,7 @@ jobs:
           xcodebuild \
             -exportArchive \
             -archivePath "$BGB_BUILD_TEMP/Runner.xcarchive" \
-            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" \
+            -exportOptionsPlist "$BGB_BUILD_TEMP/ExportOptions.plist" \
             -exportPath build/ios/ipa
 
           IPA="$(find build/ios/ipa -maxdepth 1 -name '*.ipa' | sort | head -1)"
@@ -547,22 +571,22 @@ jobs:
 
       # The Mac mini is a persistent runner. Without this the signing keychain
       # stayed in the user's keychain search list (pointing at a file the
-      # runner deletes with RUNNER_TEMP) and every run left another copy of the
+      # job removes with BGB_BUILD_TEMP) and every run left another copy of the
       # provisioning profile installed under ~/Library. Nothing after the
       # export needs either. `delete-keychain` also drops the search-list entry.
       - name: Remove signing keychain and provisioning profile
         if: always() && steps.ios.outputs.has_signing == 'true'
         run: |
-          KEYCHAIN="$RUNNER_TEMP/aigammon-signing.keychain-db"
+          KEYCHAIN="$BGB_BUILD_TEMP/aigammon-signing.keychain-db"
           if [ -f "$KEYCHAIN" ]; then
             security delete-keychain "$KEYCHAIN" || true
           fi
-          if [ -f "$RUNNER_TEMP/installed-profile-path" ]; then
-            rm -f "$(cat "$RUNNER_TEMP/installed-profile-path")"
+          if [ -f "$BGB_BUILD_TEMP/installed-profile-path" ]; then
+            rm -f "$(cat "$BGB_BUILD_TEMP/installed-profile-path")"
           fi
-          rm -f "$RUNNER_TEMP/cert.p12" "$RUNNER_TEMP/profile.mobileprovision" \
-            "$RUNNER_TEMP/profile.plist" "$RUNNER_TEMP/ExportOptions.plist" \
-            "$RUNNER_TEMP/installed-profile-path"
+          rm -f "$BGB_BUILD_TEMP/cert.p12" "$BGB_BUILD_TEMP/profile.mobileprovision" \
+            "$BGB_BUILD_TEMP/profile.plist" "$BGB_BUILD_TEMP/ExportOptions.plist" \
+            "$BGB_BUILD_TEMP/installed-profile-path"
 
       - name: Upload signed IPA artifact
         if: steps.ios.outputs.has_signing == 'true' && inputs.publish_artifacts == true
@@ -629,7 +653,7 @@ jobs:
         run: |
           set -euo pipefail
           umask 077
-          GOOGLE_APPLICATION_CREDENTIALS="$(mktemp "$RUNNER_TEMP/firebase-distribution.XXXXXX")"
+          GOOGLE_APPLICATION_CREDENTIALS="$(mktemp "$BGB_BUILD_TEMP/firebase-distribution.XXXXXX")"
           export GOOGLE_APPLICATION_CREDENTIALS
           trap 'rm -f "$GOOGLE_APPLICATION_CREDENTIALS"' EXIT
           printf '%s' "$FIREBASE_SERVICE_ACCOUNT" > "$GOOGLE_APPLICATION_CREDENTIALS"
@@ -646,34 +670,16 @@ jobs:
           echo "IPA and push it to Firebase App Distribution, add the four iOS secrets described in"
           echo ".github/workflows/README.md (iOS) and firebase/DEPLOY.md (iOS distribution)."
 
-      # prepare_ios_runner_storage.py gives each Mac mini run a fresh directory
-      # on the external volume and refuses to reuse one, so nothing in it is
-      # ever read again: without this, every run left its Flutter engine
-      # checkout and build outputs behind until the volume failed the
-      # free-space check. Last step, because the artifact uploads above read
-      # from this storage.
-      #
-      # `cargo` and `pub` are deliberately left: the Rust and Flutter cache
-      # actions save from CARGO_TARGET_DIR / PUB_CACHE in their POST steps,
-      # which run after this one. The next run's storage preparation prunes
-      # those remnants (and anything a crashed run left) once they are a day old.
+      # Remove this job's private scratch after all artifact readers finish.
+      # Cache post-steps do not reference the Mac mini's job-local Cargo or pub
+      # directories; shared engine and SwiftPM caches are never removed here.
       - name: Remove dedicated Mac mini build storage
         if: always() && inputs.runner == 'macmini' && github.event_name == 'workflow_dispatch'
         run: |
-          for LINK in app/build native/gnubg/build; do
-            if [ -L "$LINK" ]; then rm -f "$LINK"; fi
-          done
-          case "${BGB_BUILD_TEMP:-}" in
-            '/Volumes/MacMini Work/backgammon-buddy-ios-'*/temp)
-              STORAGE="$(dirname "$BGB_BUILD_TEMP")"
-              for NAME in temp tmp app-build gnubg-build; do
-                # Some fetched toolchain trees are read-only; retry writable.
-                rm -rf "${STORAGE:?}/$NAME" 2>/dev/null \
-                  || { chmod -R u+w "$STORAGE/$NAME"; rm -rf "${STORAGE:?}/$NAME"; }
-              done
-              echo "Removed the heavy build outputs for this run."
-              ;;
-            *)
-              echo "No dedicated build storage was prepared for this run."
-              ;;
-          esac
+          if [ -n "${BGB_BUILD_TEMP:-}" ]; then
+            python3 tool/prepare_ios_runner_storage.py \
+              --workspace "$GITHUB_WORKSPACE" --mount '/Volumes/MacMini Work' \
+              --cleanup "$BGB_BUILD_TEMP"
+          else
+            echo 'No dedicated build storage was prepared for this run.'
+          fi

@@ -1,0 +1,54 @@
+name: Bootstrap iOS engine cache
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-engine-cache-bootstrap
+  cancel-in-progress: false
+
+jobs:
+  bootstrap:
+    if: github.ref == 'refs/heads/master'
+    runs-on: backgammon-buddy-macmini
+    timeout-minutes: 120
+    env:
+      DEVELOPER_DIR: /Applications/Xcode.app/Contents/Developer
+      BGB_ENGINE_CACHE_DIR: /Volumes/MacMini Work/engine-cache/backgammon-buddy-ios
+      BGB_REQUIRE_ENGINE_CACHE: 'true'
+      BGB_ENGINE_CACHE_BOOTSTRAP: 'true'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          submodules: recursive
+      - name: Prepare private external storage
+        run: >-
+          python3 tool/prepare_ios_runner_storage.py
+          --workspace "$GITHUB_WORKSPACE" --mount '/Volumes/MacMini Work'
+          --env-file "$GITHUB_ENV"
+      - name: Verify Xcode and Python
+        run: |
+          set -eu
+          test "$(xcodebuild -version | sed -n 's/^Xcode //p')" = '27.2'
+          sdk="$(xcrun --sdk iphoneos --show-sdk-version)"
+          test "${sdk%%.*}" -ge 27
+          python311="$(command -v python3.11)"
+          "$python311" -c 'import enum; assert hasattr(enum, "StrEnum")'
+          dirname "$python311" >> "$GITHUB_PATH"
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        with:
+          channel: stable
+          flutter-version: 3.44.8
+          cache: true
+          pub-cache: false
+      - name: Bootstrap verified master engine cache
+        run: bash tool/build_flutter_ios_engine.sh
+      - name: Remove private external storage
+        if: always() && env.BGB_BUILD_TEMP != ''
+        run: >-
+          python3 tool/prepare_ios_runner_storage.py
+          --workspace "$GITHUB_WORKSPACE" --mount '/Volumes/MacMini Work'
+          --cleanup "$BGB_BUILD_TEMP"
