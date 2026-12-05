@@ -45,7 +45,11 @@ def main():
         result = subprocess.run(cmd, env=env, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
         derived = root / 'FlutterDerivedData'
         stat_caches = list((derived / 'SDKStatCaches.noindex').glob('*.sdkstatcache'))
-        if result.returncode or not stat_caches or 'ClangStatCache' not in result.stdout:
+        cache_lines = [line.replace('\\ ', ' ') for line in result.stdout.splitlines()
+                       if 'SDKStatCaches.noindex' in line]
+        if (result.returncode or not stat_caches or not cache_lines or
+                any(str(derived) not in line for line in cache_lines) or
+                'ClangStatCache' not in result.stdout):
             print(result.stdout[-6000:])
             raise SystemExit('External DerivedData / SDK stat-cache preflight failed')
         print('Xcode DerivedData and SDK stat-cache preflight passed under external run scratch')

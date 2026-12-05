@@ -19,5 +19,13 @@ if [ "${1:-}" = xcodebuild ]; then
     shift
     exec /usr/bin/xcrun xcodebuild -derivedDataPath "$BGB_BUILD_TEMP/FlutterDerivedData" "$@"
   fi
+else
+  # Do not silently allow an unrecognized xcrun option before xcodebuild.
+  for arg in "$@"; do
+    if [ "$arg" = xcodebuild ]; then
+      echo 'Unexpected xcrun xcodebuild invocation; refusing unverified DerivedData routing.' >&2
+      exit 1
+    fi
+  done
 fi
 exec /usr/bin/xcrun "$@"
