@@ -222,7 +222,12 @@ jobs:
             ~/Library/Developer/Xcode/DerivedData/Runner-*/SourcePackages
           key: spm-${{ runner.os }}-${{ runner.arch }}-xcode${{ env.XCODE_VERSION }}-${{ hashFiles('app/ios/Runner.xcworkspace/xcshareddata/swiftpm/Package.resolved', 'app/ios/Runner.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved') }}
 
+      # On the Mac mini the finished engine is kept on the work volume and
+      # reused while its inputs are unchanged (see the cache notes in the
+      # script). Hosted runners always build it from source.
       - name: Build Flutter iOS engine with Apple OS TLS only
+        env:
+          BGB_ENGINE_CACHE_DIR: ${{ inputs.runner == 'macmini' && github.event_name == 'workflow_dispatch' && '/Volumes/MacMini Work/engine-cache/backgammon-buddy-ios' || '' }}
         run: bash tool/build_flutter_ios_engine.sh
 
       # Unsigned build — always runs, and is the gate for a GREEN job. Same
