@@ -235,6 +235,10 @@ jobs:
           BGB_REQUIRE_ENGINE_CACHE: ${{ inputs.runner == 'macmini' && github.event_name == 'workflow_dispatch' }}
         run: bash tool/build_flutter_ios_engine.sh
 
+      - name: Verify external Xcode DerivedData and SDK cache
+        if: inputs.runner == 'macmini' && github.event_name == 'workflow_dispatch'
+        run: python3 tool/verify_ios_deriveddata.py
+
       # Unsigned build — always runs, and is the gate for a GREEN job. Same
       # online-play dart-define pattern as android.yml: repo VARIABLES
       # AIGAMMON_FIREBASE_PROJECT / AIGAMMON_FIREBASE_API_KEY enable production
