@@ -2,6 +2,7 @@ import os
 from pathlib import Path
 import shlex
 import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -18,6 +19,23 @@ class DerivedDataTest(unittest.TestCase):
                                     env=env, capture_output=True, text=True)
             self.assertNotEqual(result.returncode, 0)
             self.assertIn('lacks a scheme', result.stderr)
+
+    @unittest.skipUnless(sys.platform == 'darwin', 'requires macOS xcrun')
+    def test_sdk_lookup_works_with_sanitized_hook_environment(self):
+        env = {'PATH': os.environ['PATH'], 'HOME': os.environ['HOME']}
+        args = ['--show-sdk-path', '--sdk', 'iphoneos']
+        wrapper = Path(__file__).with_name('ios_xcrun_wrapper.sh')
+        actual = subprocess.run(['bash', str(wrapper), *args], env=env,
+                                capture_output=True, text=True, check=True)
+        expected = subprocess.run(['/usr/bin/xcrun', *args], env=env,
+                                  capture_output=True, text=True, check=True)
+        self.assertEqual(actual.stdout, expected.stdout)
+        self.assertTrue(actual.stdout.strip())
+        project = subprocess.run(['bash', str(wrapper), 'xcodebuild', '-project',
+                                  'Probe', '-scheme', 'Probe'], env=env,
+                                 capture_output=True, text=True)
+        self.assertNotEqual(project.returncode, 0)
+        self.assertIn('Dedicated iOS build storage is required', project.stderr)
 
     def test_stat_cache_paths_must_be_within_canonical_directory(self):
         with tempfile.TemporaryDirectory() as temp:
