@@ -262,6 +262,13 @@ jobs:
             # Keep intermediates and module caches private to this run while
             # retaining the separately managed SwiftPM source cache.
             : "${BGB_BUILD_TEMP:?Dedicated iOS build storage is required}"
+            # Flutter does not expose xcodebuild's -derivedDataPath. Route
+            # its xcrun invocations through a narrow wrapper so SDK stat
+            # caches and the rest of DerivedData stay on the external volume.
+            mkdir -p "$BGB_BUILD_TEMP/xcode-bin"
+            cp ../tool/ios_xcrun_wrapper.sh "$BGB_BUILD_TEMP/xcode-bin/xcrun"
+            chmod 700 "$BGB_BUILD_TEMP/xcode-bin/xcrun"
+            export PATH="$BGB_BUILD_TEMP/xcode-bin:$PATH"
             export FLUTTER_XCODE_OBJROOT="$BGB_BUILD_TEMP/FlutterBuildIntermediates"
             export FLUTTER_XCODE_SYMROOT="$BGB_BUILD_TEMP/FlutterBuildProducts"
             export FLUTTER_XCODE_MODULE_CACHE_DIR="$BGB_BUILD_TEMP/FlutterModuleCache"
