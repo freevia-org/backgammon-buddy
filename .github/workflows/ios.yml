@@ -237,6 +237,7 @@ jobs:
       - name: Build unsigned .app
         working-directory: app
         env:
+          USE_MAC_MINI: ${{ inputs.runner == 'macmini' && github.event_name == 'workflow_dispatch' }}
           FB_PROJECT: ${{ vars.AIGAMMON_FIREBASE_PROJECT }}
           FB_API_KEY: ${{ vars.AIGAMMON_FIREBASE_API_KEY }}
           FB_SENDER_ID: ${{ vars.AIGAMMON_FIREBASE_SENDER_ID }}
@@ -244,6 +245,19 @@ jobs:
           # distribution and telemetry, so there is no second secret for it.
           FB_IOS_APP_ID: ${{ github.ref == 'refs/heads/master' && secrets.FIREBASE_IOS_APP_ID || '' }}
         run: |
+          if [ "$USE_MAC_MINI" = 'true' ]; then
+            # Flutter passes FLUTTER_XCODE_* as xcodebuild settings. Xcode's
+            # default DerivedData survives on the self-hosted runner and its
+            # dependency scans can refer to an earlier run's deleted app/build.
+            # Keep intermediates and module caches private to this run while
+            # retaining the separately managed SwiftPM source cache.
+            : "${BGB_BUILD_TEMP:?Dedicated iOS build storage is required}"
+            export FLUTTER_XCODE_OBJROOT="$BGB_BUILD_TEMP/FlutterBuildIntermediates"
+            export FLUTTER_XCODE_SYMROOT="$BGB_BUILD_TEMP/FlutterBuildProducts"
+            export FLUTTER_XCODE_MODULE_CACHE_DIR="$BGB_BUILD_TEMP/FlutterModuleCache"
+            export FLUTTER_XCODE_CLANG_MODULE_CACHE_PATH="$BGB_BUILD_TEMP/FlutterClangModuleCache"
+            export FLUTTER_XCODE_SWIFT_MODULECACHE_PATH="$BGB_BUILD_TEMP/FlutterSwiftModuleCache"
+          fi
           DEFINES=""
           if [ -n "$FB_PROJECT" ] && [ -n "$FB_API_KEY" ]; then
             DEFINES="--dart-define=AIGAMMON_FIREBASE_PROJECT=$FB_PROJECT --dart-define=AIGAMMON_FIREBASE_API_KEY=$FB_API_KEY"
