@@ -57,22 +57,22 @@ set_engine_paths
 # are unchanged. It is enabled by BGB_ENGINE_CACHE_DIR, which ios.yml sets only
 # for the persistent Mac mini; hosted runs always build from source.
 #
-# Entries are scoped by the ref being built. A run writes only its own
-# scope and reads its own scope, then master's; master reads only master's. So
-# a branch build can never supply the engine for a master (release) build.
+# Normal jobs read their ref's scope, then master's; master reads only master's.
+# Only the separately dispatched master-only bootstrap may write a new entry.
 #
 # Each entry records SHA-256 digests of the engine outputs the app build uses,
 # checked before every reuse; the engine patch must also still reverse-apply to
 # the cached source. An entry that fails either check is left untouched. On
 # the Mac mini, a cache miss fails closed rather than checking out a new engine
-# tree for each run. The
-# profile below records whether the engine came from the cache, and the same
+# tree for each run. The profile records whether the engine came from the cache
+# and the same
 # revision, tree and patch checks run on both paths.
 # ---------------------------------------------------------------------------
 ENGINE_CACHE_STATE=disabled
 ENGINE_CACHE_KEY=
 ENGINE_CACHE_ENTRY=
 ENGINE_CACHE_ROOT="${BGB_ENGINE_CACHE_DIR:-}"
+ENGINE_BOOTSTRAP="${BGB_ENGINE_CACHE_BOOTSTRAP:-false}"
 if [ "${BGB_REQUIRE_ENGINE_CACHE:-false}" = true ] && [ -z "$ENGINE_CACHE_ROOT" ]; then
   echo '::error::The Mac mini requires a persistent Flutter engine cache directory.'
   exit 1
@@ -107,6 +107,23 @@ engine_cache_key() {
 # shellcheck source=tool/ios_engine_cache.sh
 source "$GITHUB_WORKSPACE/tool/ios_engine_cache.sh"
 
+engine_output_digests() {
+  (
+    cd "$ENGINE_SOURCE/out"
+    {
+      find ios_release host_release_arm64 -maxdepth 1 -type f \
+        ! -name '.ninja_log' ! -name '.ninja_deps'
+      find ios_release/Flutter.xcframework -type f
+      find ios_release -maxdepth 1 -type d -name 'flutter_patched_sdk*' \
+        -exec find {} -type f \;
+      echo ios_release/clang_arm64/gen_snapshot
+      echo host_release_arm64/gen/const_finder.dart.snapshot
+    } | LC_ALL=C sort -u | while IFS= read -r file; do
+      shasum -a 256 "$file"
+    done
+  )
+}
+
 if [ -n "$ENGINE_CACHE_ROOT" ]; then
   ENGINE_CACHE_KEY="$(engine_cache_key)"
   ENGINE_CACHE_STATE=miss
@@ -124,9 +141,65 @@ if [ -n "$ENGINE_CACHE_ROOT" ]; then
   done
 fi
 
-if [ -n "$ENGINE_CACHE_ROOT" ] && [ "$ENGINE_CACHE_STATE" != hit ]; then
+if [ "$ENGINE_BOOTSTRAP" = true ]; then
+  if [ "${GITHUB_REF:-}" != refs/heads/master ] ||
+     [ "${GITHUB_EVENT_NAME:-}" != workflow_dispatch ] ||
+     [ "$ENGINE_CACHE_ROOT" != '/Volumes/MacMini Work/engine-cache/backgammon-buddy-ios' ] ||
+     [ -z "${GITHUB_RUN_ID:-}" ] || [ -z "${GITHUB_RUN_ATTEMPT:-}" ]; then
+    echo '::error::Engine bootstrap is restricted to an explicit master dispatch on the Mac mini.'
+    exit 1
+  fi
+  if [ "$(git -C "$GITHUB_WORKSPACE" rev-parse HEAD)" != "${GITHUB_SHA:-}" ]; then
+    echo '::error::Bootstrap checkout does not match the dispatched master revision.'
+    exit 1
+  fi
+  case "$BUILD_TEMP" in
+    '/Volumes/MacMini Work/Tmp/backgammon-buddy-ios-'*/temp) ;;
+    *) echo '::error::Bootstrap requires private run storage under the external Tmp directory.'; exit 1 ;;
+  esac
+fi
+
+if [ -n "$ENGINE_CACHE_ROOT" ] && [ "$ENGINE_CACHE_STATE" != hit ] && [ "$ENGINE_BOOTSTRAP" != true ]; then
   echo "::error::No verified persistent Flutter engine cache matches $ENGINE_CACHE_KEY for $ENGINE_CACHE_SCOPE; provision that cache before running this Mac mini job. No source checkout was started."
   exit 1
+fi
+
+if [ "$ENGINE_BOOTSTRAP" = true ] && [ "$ENGINE_CACHE_STATE" != hit ]; then
+  # Reserve a brand-new master entry atomically. An existing incomplete or
+  # invalid entry is never overwritten or removed by this job.
+  ENGINE_CACHE_ENTRY="$ENGINE_CACHE_ROOT/master/$ENGINE_CACHE_KEY"
+  if [ -L '/Volumes/MacMini Work/engine-cache' ] || [ -L "$ENGINE_CACHE_ROOT" ] ||
+     [ -L "$ENGINE_CACHE_ROOT/master" ]; then
+    echo '::error::Engine cache parent must not be a symlink.'
+    exit 1
+  fi
+  mkdir -p "$ENGINE_CACHE_ROOT/master"
+  if ! mkdir -m 700 "$ENGINE_CACHE_ENTRY"; then
+    echo "::error::Cache entry already exists; inspect it without deleting shared data: $ENGINE_CACHE_ENTRY"
+    exit 1
+  fi
+  BOOTSTRAP_OWNER="$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+  if ! [[ "$BOOTSTRAP_OWNER" =~ ^[0-9]+-[0-9]+$ ]]; then
+    rmdir "$ENGINE_CACHE_ENTRY"
+    echo '::error::Invalid bootstrap owner identity.'
+    exit 1
+  fi
+  if ! printf '%s\n' "$BOOTSTRAP_OWNER" > "$ENGINE_CACHE_ENTRY/.bootstrap-owner"; then
+    rm -f "$ENGINE_CACHE_ENTRY/.bootstrap-owner"
+    rmdir "$ENGINE_CACHE_ENTRY"
+    exit 1
+  fi
+  bootstrap_cleanup() {
+    python3 "$GITHUB_WORKSPACE/tool/ios_engine_cache_cleanup.py" \
+      --entry "$ENGINE_CACHE_ENTRY" --owner "$BOOTSTRAP_OWNER"
+  }
+  trap bootstrap_cleanup EXIT
+  trap 'exit 130' INT
+  trap 'exit 143' TERM
+  FLUTTER_SOURCE="$ENGINE_CACHE_ENTRY/flutter-engine-source"
+  DEPOT_TOOLS="$ENGINE_CACHE_ENTRY/depot_tools"
+  set_engine_paths
+  ENGINE_CACHE_STATE=bootstrap
 fi
 
 if [ "$ENGINE_CACHE_STATE" = hit ]; then
@@ -331,6 +404,19 @@ verify_arm64_arch() {
 }
 verify_arm64_arch "$HOST_IMPELLERC"
 verify_arm64_arch "$HOST_TESSELLATOR"
+
+if [ "$ENGINE_CACHE_STATE" = bootstrap ]; then
+  # Publish only after the pinned trees, patch, GN profile and required tools
+  # passed. Until the last marker is written, ordinary jobs cannot use it.
+  engine_output_digests > "$ENGINE_CACHE_ENTRY/outputs.sha256"
+  printf '%s\n' "$DEPOT_TOOLS_REVISION" > "$ENGINE_CACHE_ENTRY/depot_tools_revision"
+  cp "$SDK_OVERLAY_JSON" "$ENGINE_CACHE_ENTRY/sdk-stub-overlay.json"
+  engine_cache_contents_valid "$ENGINE_CACHE_ENTRY"
+  touch "$ENGINE_CACHE_ENTRY/complete"
+  SDK_OVERLAY_JSON="$ENGINE_CACHE_ENTRY/sdk-stub-overlay.json"
+  ENGINE_CACHE_STATE=stored
+  echo "Stored verified master Flutter engine cache at $ENGINE_CACHE_ENTRY"
+fi
 
 XCODE_VERSION="$(xcodebuild -version | tr '\n' ' ')"
 ACTUAL_DEPOT_TOOLS_REVISION="$(if [ -d "$DEPOT_TOOLS/.git" ]; then git -C "$DEPOT_TOOLS" rev-parse HEAD; else cat "$ENGINE_CACHE_ENTRY/depot_tools_revision"; fi)"
