@@ -222,8 +222,34 @@ jobs:
             ~/Library/Developer/Xcode/DerivedData/Runner-*/SourcePackages
           key: spm-${{ runner.os }}-${{ runner.arch }}-xcode${{ env.XCODE_VERSION }}-${{ hashFiles('app/ios/Runner.xcworkspace/xcshareddata/swiftpm/Package.resolved', 'app/ios/Runner.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved') }}
 
+      # On the Mac mini the finished engine is kept on the work volume and
+      # reused while its inputs are unchanged (see the cache notes in the
+      # script). Hosted runners always build it from source.
       - name: Build Flutter iOS engine with Apple OS TLS only
+        env:
+          BGB_ENGINE_CACHE_DIR: ${{ inputs.runner == 'macmini' && github.event_name == 'workflow_dispatch' && '/Volumes/MacMini Work/engine-cache/backgammon-buddy-ios' || '' }}
         run: bash tool/build_flutter_ios_engine.sh
+
+      # Xcode keys DerivedData on the workspace path, which is the same on
+      # every Mac mini run, while app/build points at a fresh per-run folder.
+      # Precompiled modules left in DerivedData/Build by the previous run still
+      # name that run's deleted Flutter.framework, so a second consecutive run
+      # failed with "error reading .../Flutter.framework/Modules/module.modulemap".
+      # Drop only this workspace's Build products; SourcePackages (the SwiftPM
+      # checkouts) is kept.
+      - name: Clear this workspace's stale Xcode build products
+        if: inputs.runner == 'macmini' && github.event_name == 'workflow_dispatch'
+        run: |
+          set -eu
+          WORKSPACE_PATH="$(cd app/ios && pwd -P)/Runner.xcworkspace"
+          for DD in "$HOME"/Library/Developer/Xcode/DerivedData/Runner-*; do
+            [ -f "$DD/info.plist" ] || continue
+            RECORDED="$(/usr/libexec/PlistBuddy -c 'Print :WorkspacePath' "$DD/info.plist" 2>/dev/null || true)"
+            if [ "$RECORDED" = "$WORKSPACE_PATH" ] && [ -d "$DD/Build" ]; then
+              echo "Removing stale build products: $DD/Build"
+              rm -rf "$DD/Build"
+            fi
+          done
 
       # Unsigned build — always runs, and is the gate for a GREEN job. Same
       # online-play dart-define pattern as android.yml: repo VARIABLES
