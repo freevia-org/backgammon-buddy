@@ -16,6 +16,14 @@ def command(*args, cwd=None):
                           stderr=subprocess.PIPE).stdout
 
 
+def sha256_file(path):
+    digest = hashlib.sha256()
+    with path.open('rb') as source:
+        for chunk in iter(lambda: source.read(1024 * 1024), b''):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
 def entitlement_matches(value, allowed):
     if isinstance(value, str) and isinstance(allowed, str):
         return fnmatch.fnmatchcase(value, allowed)
@@ -42,7 +50,7 @@ def main():
     parser.add_argument('--summary', required=True, type=Path)
     args = parser.parse_args()
     ipa = args.ipa.resolve(strict=True)
-    digest = hashlib.file_digest(ipa.open('rb'), 'sha256').hexdigest()
+    digest = sha256_file(ipa)
     with tempfile.TemporaryDirectory(prefix='ipa-audit-', dir=args.scratch) as tmp:
         root = Path(tmp)
         command('ditto', '-x', '-k', str(ipa), str(root))
