@@ -59,6 +59,16 @@ class RunnerStorageTest(unittest.TestCase):
         link.symlink_to(build_temp.parent / 'app-build', target_is_directory=True)
         cleanup(self.workspace, self.mount, build_temp, require_mounted=False)
 
+    def test_cleanup_accepts_equivalent_relative_symlink_target(self):
+        result = prepare(self.workspace, self.mount, require_mounted=False, minimum_free=0)
+        build_temp = Path(result['BGB_BUILD_TEMP'])
+        link = self.workspace / 'app/build'
+        target = build_temp.parent / 'app-build'
+        link.unlink()
+        link.symlink_to(os.path.relpath(target, link.parent), target_is_directory=True)
+        cleanup(self.workspace, self.mount, build_temp, require_mounted=False)
+        self.assertFalse(build_temp.exists())
+
     def test_prepare_preserves_existing_shared_and_prior_directories(self):
         prior = self.mount / 'backgammon-buddy-ios-old'
         prior.mkdir()

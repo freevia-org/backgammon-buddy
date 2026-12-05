@@ -45,7 +45,7 @@ def cleanup(workspace, mount, build_temp, require_mounted=True):
     # Check every path before removing anything. Never unlink another job's
     # output or follow a replaced link into a shared cache.
     for link, expected in links:
-        if link.is_symlink() and Path(os.readlink(link)) != expected:
+        if link.is_symlink() and link.resolve() != expected.resolve():
             raise ValueError(f'Refusing to remove another job output link: {link}')
         if link.exists() and not link.is_symlink():
             raise ValueError(f'Refusing to remove a non-symlink output: {link}')
@@ -76,7 +76,7 @@ def prepare(workspace, mount, require_mounted=True, minimum_free=50 * 1024**3):
             created_links.append((path, root / target))
     except Exception:
         for path, target in created_links:
-            if path.is_symlink() and Path(os.readlink(path)) == target:
+            if path.is_symlink() and path.resolve() == target.resolve():
                 path.unlink()
         remove_private_tree(root)
         raise
