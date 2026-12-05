@@ -94,8 +94,11 @@ jobs:
           # boards and, from Task 5 on, scores the committed corpus, so a
           # perception regression turns this job red exactly like a rules one.
           #
-          # Sharded three ways (by test file) on its own legs: its suite was
-          # ~2.5 minutes of image work, the longest single Linux leg in CI.
+          # Sharded three ways on its own legs: its suite was ~2.5 minutes of
+          # image work, the longest single Linux leg in CI. `--total-shards`
+          # splits by test CASE, so every shard still loads every file; that is
+          # cheap here because the cost is test runtime, not compilation (the
+          # app suite, which is compile-bound, is split by file instead).
           # Only the first shard analyzes; the analyzer result is identical on
           # every shard.
           - package: board_vision
