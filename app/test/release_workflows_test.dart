@@ -87,7 +87,7 @@ void main() {
     );
     expect(
       windows,
-      contains('msys2/setup-msys2@ec48f7c5447b3140e2b088413ae3a55687bccb6e'),
+      contains('msys2/setup-msys2@3c51bf698df1e37b2261f53cb67797b97761185c'),
     );
     expect(windows, contains('msystem: UCRT64'));
     expect(windows, contains('mingw-w64-ucrt-x86_64-cmake'));
