@@ -15,7 +15,15 @@ if [ "${1:-}" = xcodebuild ]; then
       -derivedDataPath) derived=true ;;
     esac
   done
-  if [ "$project" = true ] && [ "$scheme" = true ] && [ "$derived" = false ]; then
+  if [ "$project" = true ] && [ "$scheme" = false ]; then
+    echo 'Project/workspace invocation lacks a scheme; refusing unverified DerivedData routing.' >&2
+    exit 1
+  fi
+  if [ "$project" = true ] && [ "$derived" = true ]; then
+    echo 'Project/workspace invocation supplies its own DerivedData path; refusing unverified routing.' >&2
+    exit 1
+  fi
+  if [ "$project" = true ] && [ "$scheme" = true ]; then
     shift
     exec /usr/bin/xcrun xcodebuild -derivedDataPath "$BGB_BUILD_TEMP/FlutterDerivedData" "$@"
   fi

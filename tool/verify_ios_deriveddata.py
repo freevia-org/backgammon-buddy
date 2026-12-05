@@ -4,8 +4,20 @@ import os
 from pathlib import Path
 import plistlib
 import shutil
+import shlex
 import subprocess
 import tempfile
+
+
+def cache_paths_valid(lines, expected):
+    paths = []
+    try:
+        for line in lines:
+            paths.extend(Path(token).resolve() for token in shlex.split(line)
+                         if 'SDKStatCaches.noindex' in token)
+    except ValueError:
+        return False
+    return bool(paths) and all(path.is_relative_to(expected.resolve()) for path in paths)
 
 
 def main():
@@ -45,10 +57,12 @@ def main():
         result = subprocess.run(cmd, env=env, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
         derived = root / 'FlutterDerivedData'
         stat_caches = list((derived / 'SDKStatCaches.noindex').glob('*.sdkstatcache'))
-        cache_lines = [line.replace('\\ ', ' ') for line in result.stdout.splitlines()
+        cache_lines = [line for line in result.stdout.splitlines()
                        if 'SDKStatCaches.noindex' in line]
-        if (result.returncode or not stat_caches or not cache_lines or
-                any(str(derived) not in line for line in cache_lines) or
+        expected_cache = (derived / 'SDKStatCaches.noindex').resolve()
+        if (result.returncode or not stat_caches or
+                not cache_paths_valid(cache_lines, expected_cache) or
+                not all(path.resolve().is_relative_to(expected_cache) for path in stat_caches) or
                 'ClangStatCache' not in result.stdout):
             print(result.stdout[-6000:])
             raise SystemExit('External DerivedData / SDK stat-cache preflight failed')
