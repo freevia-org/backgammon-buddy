@@ -4,10 +4,10 @@ on:
   workflow_dispatch:
     inputs:
       runner:
-        description: Use GitHub-hosted runners by default; choose self-hosted I5 runners only when needed
+        description: Use local I5 runners by default; choose GitHub-hosted runners if local capacity is unavailable
         type: choice
         options: [local, hosted]
-        default: hosted
+        default: local
 
 # Least privilege. Nothing here writes to the repo, comments on PRs, or
 # publishes packages, so the default read/write token is more authority than any

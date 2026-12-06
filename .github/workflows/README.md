@@ -40,14 +40,14 @@ the emulator JARs under a key named for that pin.
 All Flutter test and distribution jobs use **Flutter 3.44.8**, including the
 golden tests. Upgrade those pins together and regenerate goldens deliberately.
 
-`ci.yml` accepts a `runner` input. `hosted` (the default) uses GitHub-hosted
-Ubuntu 24.04 and Windows Server 2025. Select `local` to use the registered I5
-Linux and Windows runners when their listeners and capacity controller are
-healthy. Android release builds use the same hosted-by-default selection. The
-manually dispatched Windows release build uses GitHub-hosted Windows; the
-privacy-cleanup workflow remains on I5. iOS builds default to the Mac mini with
-Xcode 27.2 and can select the pinned GitHub-hosted `macos-26` image with Xcode
-26.6 as a fallback.
+`ci.yml` accepts a `runner` input. `local` (the default) uses the registered I5
+Linux and Windows runners; select `hosted` to use GitHub-hosted Ubuntu 24.04 and
+Windows Server 2025 if local capacity is unavailable. Android release builds
+use the same local-by-default selection on `master`; non-master refs resolve to
+hosted Ubuntu. The manually dispatched Windows release build uses
+GitHub-hosted Windows; the privacy-cleanup workflow remains on I5. iOS builds
+default to the Mac mini with Xcode 27.2 and can select the pinned GitHub-hosted
+`macos-26` image with Xcode 26.6 as a fallback.
 
 ## Distribution is gated on CI
 
