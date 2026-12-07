@@ -44,7 +44,7 @@ dependencies:
   firebase_core: ^4.12.1
   firebase_analytics: ^12.4.5
   firebase_performance: ^0.11.4+5
-  firebase_crashlytics: ^5.2.6
+  firebase_crashlytics: ^5.4.1
   # Firebase refresh credentials are bearer tokens. Keep them in the platform
   # key store rather than the app's restorable SQLite history database.
   flutter_secure_storage: ^11.2.0
