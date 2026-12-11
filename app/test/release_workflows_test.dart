@@ -70,6 +70,7 @@ void main() {
     expect(android, contains("'ubuntu-24.04'"));
     expect(android, contains("'backgammon-buddy-i5-linux'"));
     expect(android, contains('options: [local, hosted]'));
+    expect(android, contains('default: local'));
     expect(android, contains('actions/setup-java@v6'));
     expect(android, contains('java-version: 21'));
 
@@ -115,6 +116,7 @@ void main() {
 
     final ci = workflow('ci');
     expect(ci, contains('options: [local, hosted]'));
+    expect(ci, contains('default: local'));
     expect(ci, contains("inputs.runner == 'hosted' && 'ubuntu-24.04'"));
     expect(ci, contains("inputs.runner == 'hosted' && 'windows-2025'"));
     expect(ci, contains("'backgammon-buddy-i5-linux'"));

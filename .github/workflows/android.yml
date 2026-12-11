@@ -3,10 +3,10 @@ on:
   workflow_dispatch:
     inputs:
       runner:
-        description: Use GitHub-hosted Ubuntu by default; choose local I5 Linux only when needed
+        description: Use local I5 Linux by default; choose GitHub-hosted Ubuntu if local capacity is unavailable
         type: choice
         options: [local, hosted]
-        default: hosted
+        default: local
       build_appbundle:
         description: Build a signed Google Play bundle artifact (does not upload to Play)
         type: boolean
