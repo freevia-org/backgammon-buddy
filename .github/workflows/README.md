@@ -5,7 +5,7 @@
 | CI | `ci.yml` | `workflow_dispatch` | Package, app, native, emulator and release-preflight checks — see the breakdown below |
 | Android | `android.yml` | `workflow_dispatch` | Build ARM/ARM64 APKs; on `master`, distribute only after CI passes for the same commit and only with release signing and Firebase configured; optionally prepare a signed Play bundle artifact |
 | iOS | `ios.yml` | `workflow_dispatch` | Build the Rust engine staticlib, statically link it into `Runner`, produce an unsigned `Runner.app`, and (when configured) build a signed IPA and push it to Firebase App Distribution after CI passes |
-| Windows | `windows.yml` | `workflow_dispatch` | Build the portable Windows x64 release zip on GitHub-hosted Windows |
+| Windows | `windows.yml` | `workflow_dispatch` | Build the portable Windows x64 release zip on GitHub-hosted Windows; on master the exe and engine DLLs are signed with Azure Artifact Signing (`sign_windows`, default on) |
 | Manual CodeQL security scan | `codeql-manual.yml` | `workflow_dispatch` | CodeQL analysis per language; runs only when dispatched on `master` |
 | Privacy cleanup | `privacy-cleanup.yml` | `workflow_dispatch` | Dry-run (or, with `apply_retention`, apply) online retention and erasure requests through a short-lived workload-identity token; `master` only |
 

@@ -2,9 +2,18 @@ name: Windows
 
 on:
   workflow_dispatch:
+    inputs:
+      sign_windows:
+        description: Authenticode-sign the app and engine binaries with Azure Artifact Signing (master only)
+        required: true
+        default: true
+        type: boolean
 
 permissions:
   contents: read
+  # Workload identity for Azure Artifact Signing. The Entra federated
+  # credential trusts only refs/heads/master of this repository.
+  id-token: write
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || github.ref }}
@@ -98,6 +107,29 @@ jobs:
         run: flutter build windows --release --no-pub
         working-directory: b/app
 
+      - name: Authenticate to Azure for Artifact Signing
+        if: ${{ inputs.sign_windows && github.ref == 'refs/heads/master' }}
+        uses: azure/login@93381592711f247e165c389ebb30b596c84cdc48 # v3.0.0
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Install Azure Artifact Signing client tools
+        if: ${{ inputs.sign_windows && github.ref == 'refs/heads/master' }}
+        shell: pwsh
+        run: |
+          winget install --exact --id Microsoft.Azure.ArtifactSigningClientTools --silent --disable-interactivity --accept-package-agreements --accept-source-agreements
+          if ($LASTEXITCODE -ne 0) { throw "Could not install Microsoft.Azure.ArtifactSigningClientTools." }
+
+      - name: Sign Windows app and engine binaries
+        if: ${{ inputs.sign_windows && github.ref == 'refs/heads/master' }}
+        shell: pwsh
+        run: |
+          $releaseDir = 'b/app/build/windows/x64/runner/Release'
+          $files = @('aigammon_app.exe', 'aigammon_engine.dll', 'libbuddy_gnubg.dll') | ForEach-Object { Join-Path $releaseDir $_ }
+          ./b/tool/signing/Invoke-WindowsArtifactSigning.ps1 -Files $files
+
       - name: Package portable Windows app
         shell: pwsh
         run: |
@@ -117,6 +149,7 @@ jobs:
 
           Extract the full folder, then run aigammon_app.exe. Keep the DLLs and data folder beside the executable.
           This is a portable build; it does not install shortcuts or add an uninstaller.
+          The executable and engine DLLs are Authenticode-signed by Freevia when built from master with signing enabled.
           "@ | Set-Content -Path (Join-Path $releaseDir 'README.txt') -Encoding utf8
           $archive = "BackgammonBuddy-$version-Windows-x64.zip"
           $archivePath = Join-Path $env:GITHUB_WORKSPACE $archive
