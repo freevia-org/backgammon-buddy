@@ -1,17 +1,24 @@
 # Mobile native dependency notices
 
-`manifest.json` records the exact 135 Android `releaseRuntimeClasspath` module
-coordinates and artifact hashes, plus 14 Apple Swift Package Manager pins from
-the successful iOS workflow run 37855133199 (commit 426ced1). This is a
-conservative build-resolution set; it includes unlinked Firebase products,
-upstream test/build helpers and Flutter architectures excluded from the final
-APK. It is not a list of enabled features or transmitted data.
-The post-QR-removal run 37856567962 (commit 1b17b39) independently reproduced
-all 14 pins and all 27 captured source-notice entries and passes the guard.
-The October 10 local dependency refresh added `jsr305:3.0.2`, `gson:2.13.2`
-and `tink-android:1.23.0`; their exact artifact hashes and published Apache-2.0
-POM declarations are recorded in the manifest. This updated resolution still
-needs to be checked against the rebuilt release artifact.
+`manifest.json` records exact Android `releaseRuntimeClasspath` module
+coordinates and artifact hashes, plus 14 Apple Swift Package Manager package
+pins and the Flutter engine notice. The current snapshot contains 135 Android
+modules. This is a conservative build-resolution set; it includes unlinked
+Firebase products, upstream test/build helpers and Flutter architectures
+excluded from the final APK. It is not a list of enabled features or
+transmitted data.
+
+The Firebase dependency refresh in PR #147 aligns FlutterFire Firebase Core
+4.15.2 with Android Firebase BoM 34.19.0 and Apple Firebase SDK 12.19.3. The
+manifest and offline notice assets record the refreshed resolved versions,
+artifact hashes and embedded Android notices. PR #147 validation includes an
+Android debug and release-mode build plus a Gradle inventory on commit
+`f061c0a`. The local release-mode APK passed 16 KB alignment preflight and
+contains the Firebase native libraries. Both local APKs use the debug signing
+key and validation-only Firebase values; neither is publishable. The Mac iOS
+evidence run is recorded in PR #147. The October workflow references in the
+original inventory documentation were historical and do not describe the
+current resolution.
 
 `texts/` contains byte-preserved, SHA-256-named upstream license and notice
 texts. The Android entries preserve notices embedded in resolved AAR/JAR files,

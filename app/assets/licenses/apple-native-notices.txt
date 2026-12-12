@@ -16,16 +16,16 @@ Notices: Apple-source-notice-cfc7749b96f63bd3
 csqlite 1ee46d19a4f451a7aa64ffc64fc99b4748131e62
 Notices: Apple-source-notice-9c6479123f32a1ed
 
-firebase-ios-sdk 12.15.0
+firebase-ios-sdk 12.19.3
 SDK terms: https://firebase.google.com/terms/analytics
 Repository license texts apply to their respective source files. The prebuilt Firebase Analytics / Google App Measurement SDKs also have service terms; these source notices do not relicense proprietary binaries.
 Notices: Apple-source-notice-40044381257b5b10, Apple-source-notice-4340368262b9b78d, Apple-source-notice-50b21a92f4f7ced3, Apple-source-notice-5b7152f7e06b0967, Apple-source-notice-770af8291f708538, Apple-source-notice-a1d9b397a3726576, Apple-source-notice-cb5aedb296c5246d, Apple-source-notice-cfc7749b96f63bd3, Apple-source-notice-e25e9130c1669752, Apple-source-notice-e5e9aa330f05975f, Apple-source-notice-e7f0d8f3eda664d2, Apple-source-notice-ffdbbd8acda68ce2
 
-google-ads-on-device-conversion-ios-sdk 3.6.1
+google-ads-on-device-conversion-ios-sdk 3.7.0
 Resolved transitively by the upstream package manifest; not linked by this app, which selects FirebaseAnalyticsCore without Ad ID support.
 Notices: Apple-source-notice-cfc7749b96f63bd3
 
-googleappmeasurement 12.15.0
+googleappmeasurement 12.19.2
 SDK terms: https://firebase.google.com/terms/analytics
 Repository license texts apply to their respective source files. The prebuilt Firebase Analytics / Google App Measurement SDKs also have service terms; these source notices do not relicense proprietary binaries.
 Notices: Apple-source-notice-cfc7749b96f63bd3
@@ -58,10 +58,10 @@ Notices: Apple-source-notice-cfc7749b96f63bd3
 Apple-source-notice-40044381257b5b10
 
 Included for:
-firebase-ios-sdk 12.15.0
+firebase-ios-sdk 12.19.3
 
 Source:
-https://github.com/firebase/firebase-ios-sdk/blob/42e81d245e30e49ea6a5830cf2842d44a1591270/scripts/third_party/travis/LICENSE
+https://github.com/firebase/firebase-ios-sdk/blob/42cf1417c51c5e3bfbae5d3ab89b778f8fdc4bb8/scripts/third_party/travis/LICENSE
 SHA-256: 40044381257b5b10f479cc408382dc92d4a73e521b6a0df9c707647ab146dfcb
 
 MIT LICENSE
@@ -132,10 +132,10 @@ POSSIBILITY OF SUCH DAMAGE.
 Apple-source-notice-4340368262b9b78d
 
 Included for:
-firebase-ios-sdk 12.15.0
+firebase-ios-sdk 12.19.3
 
 Source:
-https://github.com/firebase/firebase-ios-sdk/blob/42e81d245e30e49ea6a5830cf2842d44a1591270/Firestore/third_party/nlohmann_json/LICENSE.MIT
+https://github.com/firebase/firebase-ios-sdk/blob/42cf1417c51c5e3bfbae5d3ab89b778f8fdc4bb8/Firestore/third_party/nlohmann_json/LICENSE.MIT
 SHA-256: 4340368262b9b78debc79678618b8d6cfc48abe6d98572883b9b8dbf301ae146
 
 MIT License
@@ -165,10 +165,10 @@ SOFTWARE.
 Apple-source-notice-50b21a92f4f7ced3
 
 Included for:
-firebase-ios-sdk 12.15.0
+firebase-ios-sdk 12.19.3
 
 Source:
-https://github.com/firebase/firebase-ios-sdk/blob/42e81d245e30e49ea6a5830cf2842d44a1591270/Crashlytics/LICENSE
+https://github.com/firebase/firebase-ios-sdk/blob/42cf1417c51c5e3bfbae5d3ab89b778f8fdc4bb8/Crashlytics/LICENSE
 SHA-256: 50b21a92f4f7ced3432d8d8cdd9f6b7097c1487b77c9bedf771fa703259089ca
 
 
@@ -407,10 +407,10 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 Apple-source-notice-5b7152f7e06b0967
 
 Included for:
-firebase-ios-sdk 12.15.0
+firebase-ios-sdk 12.19.3
 
 Source:
-https://github.com/firebase/firebase-ios-sdk/blob/42e81d245e30e49ea6a5830cf2842d44a1591270/FirebaseDatabase/Sources/third_party/FImmutableSortedDictionary/LICENSE
+https://github.com/firebase/firebase-ios-sdk/blob/42cf1417c51c5e3bfbae5d3ab89b778f8fdc4bb8/FirebaseDatabase/Sources/third_party/FImmutableSortedDictionary/LICENSE
 SHA-256: 5b7152f7e06b096780038a8e088bfa90289c35365f14131423bbbd8fbe5207c5
 
 Copyright (c) 2012 Mads Hartmann Jensen
@@ -440,10 +440,10 @@ SOFTWARE.
 Apple-source-notice-770af8291f708538
 
 Included for:
-firebase-ios-sdk 12.15.0
+firebase-ios-sdk 12.19.3
 
 Source:
-https://github.com/firebase/firebase-ios-sdk/blob/42e81d245e30e49ea6a5830cf2842d44a1591270/FirebaseSharedSwift/Sources/third_party/FirebaseDataEncoder/LICENSE
+https://github.com/firebase/firebase-ios-sdk/blob/42cf1417c51c5e3bfbae5d3ab89b778f8fdc4bb8/FirebaseSharedSwift/Sources/third_party/FirebaseDataEncoder/LICENSE
 SHA-256: 770af8291f708538d8ff885a0bbc4e045cd700531741c4f99528d435c14d7f55
 
                                  Apache License
@@ -681,10 +681,10 @@ a legal notice, here is a blessing:
 Apple-source-notice-a1d9b397a3726576
 
 Included for:
-firebase-ios-sdk 12.15.0
+firebase-ios-sdk 12.19.3
 
 Source:
-https://github.com/firebase/firebase-ios-sdk/blob/42e81d245e30e49ea6a5830cf2842d44a1591270/FirebaseDatabase/Sources/third_party/SocketRocket/LICENSE
+https://github.com/firebase/firebase-ios-sdk/blob/42cf1417c51c5e3bfbae5d3ab89b778f8fdc4bb8/FirebaseDatabase/Sources/third_party/SocketRocket/LICENSE
 SHA-256: a1d9b397a37265763006b2981b2202c941b58c5261adb4cf8db10de7a6b44be9
 
 Copyright 2012 Square Inc.
@@ -1225,10 +1225,10 @@ SHA-256: c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
 Apple-source-notice-cb5aedb296c5246d
 
 Included for:
-firebase-ios-sdk 12.15.0
+firebase-ios-sdk 12.19.3
 
 Source:
-https://github.com/firebase/firebase-ios-sdk/blob/42e81d245e30e49ea6a5830cf2842d44a1591270/Crashlytics/third_party/libunwind/LICENSE
+https://github.com/firebase/firebase-ios-sdk/blob/42cf1417c51c5e3bfbae5d3ab89b778f8fdc4bb8/Crashlytics/third_party/libunwind/LICENSE
 SHA-256: cb5aedb296c5246d1f22e9099f925a65146f9f0d6b4eebba97fd27a6cdbbab2d
 
 Permission is hereby granted, free of charge, to any person obtaining
@@ -1295,9 +1295,9 @@ Apple-source-notice-cfc7749b96f63bd3
 
 Included for:
 app-check 11.3.2
-firebase-ios-sdk 12.15.0
-google-ads-on-device-conversion-ios-sdk 3.6.1
-googleappmeasurement 12.15.0
+firebase-ios-sdk 12.19.3
+google-ads-on-device-conversion-ios-sdk 3.7.0
+googleappmeasurement 12.19.2
 googledatatransport 10.1.1
 gtm-session-fetcher 5.3.1
 interop-ios-for-google-sdks 101.0.0
@@ -1305,9 +1305,9 @@ promises 2.4.1
 
 Source:
 https://github.com/google/app-check/blob/97f7d74dd0e8f3d0fe5fc75cc8957aa73bdc948a/LICENSE
-https://github.com/firebase/firebase-ios-sdk/blob/42e81d245e30e49ea6a5830cf2842d44a1591270/LICENSE
-https://github.com/googleads/google-ads-on-device-conversion-ios-sdk/blob/dc39082d8881109d35b94b1c122164c0e8d08a55/LICENSE
-https://github.com/google/GoogleAppMeasurement/blob/144855f40d8668927f256a3045f7fdc4c3f4338b/LICENSE
+https://github.com/firebase/firebase-ios-sdk/blob/42cf1417c51c5e3bfbae5d3ab89b778f8fdc4bb8/LICENSE
+https://github.com/googleads/google-ads-on-device-conversion-ios-sdk/blob/0208e2681ec81f8a9c81084696f60fcce26cb7ee/LICENSE
+https://github.com/google/GoogleAppMeasurement/blob/b8455dd2ff55cc269fda7a4f9eac6c1e3588c53f/LICENSE
 https://github.com/google/GoogleDataTransport/blob/ba3358d3c3dbae8ef230b58a46b97ad65e84e974/LICENSE
 https://github.com/google/gtm-session-fetcher/blob/724a52eea6329b7e12d3ad8300d76ca9f3895fcc/LICENSE
 https://github.com/google/interop-ios-for-google-sdks/blob/040d087ac2267d2ddd4cca36c757d1c6a05fdbfe/LICENSE
@@ -1522,10 +1522,10 @@ SHA-256: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
 Apple-source-notice-e25e9130c1669752
 
 Included for:
-firebase-ios-sdk 12.15.0
+firebase-ios-sdk 12.19.3
 
 Source:
-https://github.com/firebase/firebase-ios-sdk/blob/42e81d245e30e49ea6a5830cf2842d44a1591270/FirebaseSharedSwift/LICENSE
+https://github.com/firebase/firebase-ios-sdk/blob/42cf1417c51c5e3bfbae5d3ab89b778f8fdc4bb8/FirebaseSharedSwift/LICENSE
 SHA-256: e25e9130c16697529034ba88013a15bb38ab7c947daf17b0a14c12f932feb9b3
 
 
@@ -1978,10 +1978,10 @@ redistribute it freely, subject to the following restrictions:
 Apple-source-notice-e5e9aa330f05975f
 
 Included for:
-firebase-ios-sdk 12.15.0
+firebase-ios-sdk 12.19.3
 
 Source:
-https://github.com/firebase/firebase-ios-sdk/blob/42e81d245e30e49ea6a5830cf2842d44a1591270/Firestore/LICENSE
+https://github.com/firebase/firebase-ios-sdk/blob/42cf1417c51c5e3bfbae5d3ab89b778f8fdc4bb8/Firestore/LICENSE
 SHA-256: e5e9aa330f05975f328422e8dcc7086f5a0258ecbcca1fc5f10f7aa20f5abbfe
 
 
@@ -2435,10 +2435,10 @@ FirestoreEncoder
 Apple-source-notice-e7f0d8f3eda664d2
 
 Included for:
-firebase-ios-sdk 12.15.0
+firebase-ios-sdk 12.19.3
 
 Source:
-https://github.com/firebase/firebase-ios-sdk/blob/42e81d245e30e49ea6a5830cf2842d44a1591270/FirebaseDatabase/Sources/third_party/Wrap-leveldb/LICENSE
+https://github.com/firebase/firebase-ios-sdk/blob/42cf1417c51c5e3bfbae5d3ab89b778f8fdc4bb8/FirebaseDatabase/Sources/third_party/Wrap-leveldb/LICENSE
 SHA-256: e7f0d8f3eda664d20f94f653cf2d786988304e820ca59934a56902aaeb25ee41
 
 Created by Adam Preble on 1/23/12.
@@ -2493,10 +2493,10 @@ THE SOFTWARE.
 Apple-source-notice-ffdbbd8acda68ce2
 
 Included for:
-firebase-ios-sdk 12.15.0
+firebase-ios-sdk 12.19.3
 
 Source:
-https://github.com/firebase/firebase-ios-sdk/blob/42e81d245e30e49ea6a5830cf2842d44a1591270/FirebaseDatabase/LICENSE
+https://github.com/firebase/firebase-ios-sdk/blob/42cf1417c51c5e3bfbae5d3ab89b778f8fdc4bb8/FirebaseDatabase/LICENSE
 SHA-256: ffdbbd8acda68ce2d41f096c09f029ca00de107cf6683f02d854bc921d7b846b
 
 

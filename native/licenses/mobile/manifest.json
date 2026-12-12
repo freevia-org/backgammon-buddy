@@ -2458,8 +2458,8 @@
       {
         "artifacts": [
           {
-            "name": "firebase-common-22.1.0.aar",
-            "sha256": "94d98d0a65e22dbc6168c2fb3c3b9ea5ac974f526ec482b97f2cc8aed1e8b5db"
+            "name": "firebase-common-22.2.1.aar",
+            "sha256": "877c5ff39da0932ac9ecdc23471cbfc4bd48b67167f3f695766e970f531c0780"
           }
         ],
         "declared_licenses": [
@@ -2468,15 +2468,15 @@
             "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
           }
         ],
-        "id": "com.google.firebase:firebase-common:22.1.0",
+        "id": "com.google.firebase:firebase-common:22.2.1",
         "notices": [
           "Apache-2.0"
         ],
         "pom_evidence": [
           {
-            "coordinate": "com.google.firebase:firebase-common:22.1.0",
-            "sha256": "acb5ccf3b68bc747e61b7ffe5579fe106c558c178228653e8dbc1b9c7f1a40b3",
-            "source": "https://dl.google.com/dl/android/maven2/com/google/firebase/firebase-common/22.1.0/firebase-common-22.1.0.pom"
+            "coordinate": "com.google.firebase:firebase-common:22.2.1",
+            "sha256": "3e4491b8aa9a0b8e5d9e8e16ca2b35b4f0a40a5123a15121dbfe1f7f9b87d114",
+            "source": "https://dl.google.com/dl/android/maven2/com/google/firebase/firebase-common/22.2.1/firebase-common-22.2.1.pom"
           }
         ]
       },
@@ -2556,11 +2556,10 @@
         ]
       },
       {
-        "id": "com.google.firebase:firebase-crashlytics-ndk:20.0.6",
         "artifacts": [
           {
-            "name": "firebase-crashlytics-ndk-20.0.6.aar",
-            "sha256": "89416aac9bee2cd49a8a76a915c1226af45a046089b5817dd5bf016b894fba6f"
+            "name": "firebase-crashlytics-ndk-20.1.1.aar",
+            "sha256": "900ceca07d06963bb779f8650a4027c05c15876675ed93ec26f418cdadad1982"
           }
         ],
         "declared_licenses": [
@@ -2569,22 +2568,24 @@
             "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
           }
         ],
+        "id": "com.google.firebase:firebase-crashlytics-ndk:20.1.1",
         "notices": [
+          "Android-published-notice-79413f0dcac6d678",
           "Apache-2.0"
         ],
         "pom_evidence": [
           {
-            "coordinate": "com.google.firebase:firebase-crashlytics-ndk:20.0.6",
-            "sha256": "f63286a59e31deb82213965be9c0b41bfc4b8a4a955887dfa6229fcfde61cd9b",
-            "source": "https://dl.google.com/dl/android/maven2/com/google/firebase/firebase-crashlytics-ndk/20.0.6/firebase-crashlytics-ndk-20.0.6.pom"
+            "coordinate": "com.google.firebase:firebase-crashlytics-ndk:20.1.1",
+            "sha256": "520d19115af3a0ba4f87be59bb55a6ce11d60d2908c4b29ba7676de079e4f898",
+            "source": "https://dl.google.com/dl/android/maven2/com/google/firebase/firebase-crashlytics-ndk/20.1.1/firebase-crashlytics-ndk-20.1.1.pom"
           }
         ]
       },
       {
         "artifacts": [
           {
-            "name": "firebase-crashlytics-20.0.6.aar",
-            "sha256": "f6d0d2eb8b178b87693dbdfb0014d9b71c72ae11f5a00cab0801a0cc9c8cd207"
+            "name": "firebase-crashlytics-20.1.1.aar",
+            "sha256": "94c317c67cd8544fb281439ceba2b75f7b067ec389fa67328c66d7c763da0fac"
           }
         ],
         "declared_licenses": [
@@ -2593,16 +2594,16 @@
             "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
           }
         ],
-        "id": "com.google.firebase:firebase-crashlytics:20.0.6",
+        "id": "com.google.firebase:firebase-crashlytics:20.1.1",
         "notices": [
           "Android-published-notice-ac63c586da5581e1",
           "Apache-2.0"
         ],
         "pom_evidence": [
           {
-            "coordinate": "com.google.firebase:firebase-crashlytics:20.0.6",
-            "sha256": "e4ca732a61de736b753d77276f88b2c9cb1df67fb0d06b07c5a4b2196d76c292",
-            "source": "https://dl.google.com/dl/android/maven2/com/google/firebase/firebase-crashlytics/20.0.6/firebase-crashlytics-20.0.6.pom"
+            "coordinate": "com.google.firebase:firebase-crashlytics:20.1.1",
+            "sha256": "8ef46e8e32883578a2c6c6759a189ff78bb5aa67e24f17b55ab5279175fc82b0",
+            "source": "https://dl.google.com/dl/android/maven2/com/google/firebase/firebase-crashlytics/20.1.1/firebase-crashlytics-20.1.1.pom"
           }
         ]
       },
@@ -2736,8 +2737,8 @@
       {
         "artifacts": [
           {
-            "name": "firebase-installations-19.1.1.aar",
-            "sha256": "50b2f43e2853cb7bea93b6f2022db0bbc33a388de51ae94ecbab565b9dcfd9fa"
+            "name": "firebase-installations-19.1.2.aar",
+            "sha256": "3a561cba4bce00fa6ff515857ccc9d5550bc1ee239549799a091486137c2f3da"
           }
         ],
         "declared_licenses": [
@@ -2746,15 +2747,15 @@
             "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
           }
         ],
-        "id": "com.google.firebase:firebase-installations:19.1.1",
+        "id": "com.google.firebase:firebase-installations:19.1.2",
         "notices": [
           "Apache-2.0"
         ],
         "pom_evidence": [
           {
-            "coordinate": "com.google.firebase:firebase-installations:19.1.1",
-            "sha256": "8873a6507061f3a1ffc19a098a1c447bdb9790be99564104ff7e4af3f759f096",
-            "source": "https://dl.google.com/dl/android/maven2/com/google/firebase/firebase-installations/19.1.1/firebase-installations-19.1.1.pom"
+            "coordinate": "com.google.firebase:firebase-installations:19.1.2",
+            "sha256": "49beea7fe31e142be5b4c1c7f3ab4e6e7487137c74fb43f17c815bff1ac1f4e2",
+            "source": "https://dl.google.com/dl/android/maven2/com/google/firebase/firebase-installations/19.1.2/firebase-installations-19.1.2.pom"
           }
         ]
       },
@@ -2790,8 +2791,8 @@
       {
         "artifacts": [
           {
-            "name": "firebase-perf-22.0.5.aar",
-            "sha256": "52fbc73fd2e1702bc414bddd9ea1435dd2f35357854181f100d94370f5ed6024"
+            "name": "firebase-perf-22.0.6.aar",
+            "sha256": "79aeb1e7875fcca3420073855784dd839505a249a167760c05c5e010c44e1ce0"
           }
         ],
         "declared_licenses": [
@@ -2800,23 +2801,23 @@
             "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
           }
         ],
-        "id": "com.google.firebase:firebase-perf:22.0.5",
+        "id": "com.google.firebase:firebase-perf:22.0.6",
         "notices": [
           "Apache-2.0"
         ],
         "pom_evidence": [
           {
-            "coordinate": "com.google.firebase:firebase-perf:22.0.5",
-            "sha256": "9682e981b122d69066c89bf96ee80a8860ec4d36808928bbdf8adbc667d16ea8",
-            "source": "https://dl.google.com/dl/android/maven2/com/google/firebase/firebase-perf/22.0.5/firebase-perf-22.0.5.pom"
+            "coordinate": "com.google.firebase:firebase-perf:22.0.6",
+            "sha256": "953e7ad41e30802e1f2a1616dbc053df972cbcca9ff3861196ea36424d092068",
+            "source": "https://dl.google.com/dl/android/maven2/com/google/firebase/firebase-perf/22.0.6/firebase-perf-22.0.6.pom"
           }
         ]
       },
       {
         "artifacts": [
           {
-            "name": "firebase-sessions-3.0.6.aar",
-            "sha256": "fc0cb722dbdb5be4856cd06c513e16537c92cd237782757452ecb19f81a62ff2"
+            "name": "firebase-sessions-3.0.8.aar",
+            "sha256": "bc8121fcbf99da4112742ebb13b22892ee90b370f5cb72d30bbc65f1b48c368e"
           }
         ],
         "declared_licenses": [
@@ -2825,16 +2826,16 @@
             "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
           }
         ],
-        "id": "com.google.firebase:firebase-sessions:3.0.6",
+        "id": "com.google.firebase:firebase-sessions:3.0.8",
         "notices": [
           "Android-published-notice-5c733d3e2ea6117b",
           "Apache-2.0"
         ],
         "pom_evidence": [
           {
-            "coordinate": "com.google.firebase:firebase-sessions:3.0.6",
-            "sha256": "57742ac8e2831e09d689aea49a8078a6c006b835a220f63f8a234553c34e913b",
-            "source": "https://dl.google.com/dl/android/maven2/com/google/firebase/firebase-sessions/3.0.6/firebase-sessions-3.0.6.pom"
+            "coordinate": "com.google.firebase:firebase-sessions:3.0.8",
+            "sha256": "259aecf91d9b83228c412d0fdc034d729084ebb2ada80c9cabc1533c95db490b",
+            "source": "https://dl.google.com/dl/android/maven2/com/google/firebase/firebase-sessions/3.0.8/firebase-sessions-3.0.8.pom"
           }
         ]
       },
@@ -3390,9 +3391,9 @@
         ],
         "declared_licenses": [
           {
+            "distribution": "repo",
             "name": "Apache-2.0",
-            "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
-            "distribution": "repo"
+            "url": "https://www.apache.org/licenses/LICENSE-2.0.txt"
           }
         ],
         "id": "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0",
@@ -3416,9 +3417,9 @@
         ],
         "declared_licenses": [
           {
+            "distribution": "repo",
             "name": "Apache-2.0",
-            "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
-            "distribution": "repo"
+            "url": "https://www.apache.org/licenses/LICENSE-2.0.txt"
           }
         ],
         "id": "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.11.0",
@@ -3442,9 +3443,9 @@
         ],
         "declared_licenses": [
           {
+            "distribution": "repo",
             "name": "Apache-2.0",
-            "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
-            "distribution": "repo"
+            "url": "https://www.apache.org/licenses/LICENSE-2.0.txt"
           }
         ],
         "id": "org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.11.0",
@@ -3593,7 +3594,7 @@
         ]
       },
       {
-        "id": "firebase-ios-sdk 12.15.0",
+        "id": "firebase-ios-sdk 12.19.3",
         "note": "Repository license texts apply to their respective source files. The prebuilt Firebase Analytics / Google App Measurement SDKs also have service terms; these source notices do not relicense proprietary binaries.",
         "notices": [
           "Apple-source-notice-40044381257b5b10",
@@ -3614,14 +3615,14 @@
         ]
       },
       {
-        "id": "google-ads-on-device-conversion-ios-sdk 3.6.1",
+        "id": "google-ads-on-device-conversion-ios-sdk 3.7.0",
         "note": "Resolved transitively by the upstream package manifest; not linked by this app, which selects FirebaseAnalyticsCore without Ad ID support.",
         "notices": [
           "Apple-source-notice-cfc7749b96f63bd3"
         ]
       },
       {
-        "id": "googleappmeasurement 12.15.0",
+        "id": "googleappmeasurement 12.19.2",
         "note": "Repository license texts apply to their respective source files. The prebuilt Firebase Analytics / Google App Measurement SDKs also have service terms; these source notices do not relicense proprietary binaries.",
         "notices": [
           "Apple-source-notice-cfc7749b96f63bd3"
@@ -3709,24 +3710,24 @@
         "identity": "firebase-ios-sdk",
         "location": "https://github.com/firebase/firebase-ios-sdk",
         "state": {
-          "revision": "42e81d245e30e49ea6a5830cf2842d44a1591270",
-          "version": "12.15.0"
+          "revision": "42cf1417c51c5e3bfbae5d3ab89b778f8fdc4bb8",
+          "version": "12.19.3"
         }
       },
       {
         "identity": "google-ads-on-device-conversion-ios-sdk",
         "location": "https://github.com/googleads/google-ads-on-device-conversion-ios-sdk",
         "state": {
-          "revision": "dc39082d8881109d35b94b1c122164c0e8d08a55",
-          "version": "3.6.1"
+          "revision": "0208e2681ec81f8a9c81084696f60fcce26cb7ee",
+          "version": "3.7.0"
         }
       },
       {
         "identity": "googleappmeasurement",
         "location": "https://github.com/google/GoogleAppMeasurement.git",
         "state": {
-          "revision": "144855f40d8668927f256a3045f7fdc4c3f4338b",
-          "version": "12.15.0"
+          "revision": "b8455dd2ff55cc269fda7a4f9eac6c1e3588c53f",
+          "version": "12.19.2"
         }
       },
       {
@@ -3956,7 +3957,7 @@
     "Android-published-notice-5c733d3e2ea6117b": {
       "sha256": "5c733d3e2ea6117b49c1f0a773702bf1c5a3a38b7fc2ff2299dc6931cfc0013b",
       "sources": [
-        "com.google.firebase:firebase-sessions:3.0.6 / firebase-sessions-3.0.6.aar!/third_party_licenses.txt"
+        "com.google.firebase:firebase-sessions:3.0.8 / firebase-sessions-3.0.8.aar!/third_party_licenses.txt"
       ]
     },
     "Android-published-notice-653d2e7a2bb02c79": {
@@ -3970,6 +3971,12 @@
       "sources": [
         "com.google.android.gms:play-services-measurement-impl:23.2.0 / play-services-measurement-impl-23.2.0.aar!/third_party_licenses.txt",
         "com.google.android.gms:play-services-measurement-sdk:23.2.0 / play-services-measurement-sdk-23.2.0.aar!/third_party_licenses.txt"
+      ]
+    },
+    "Android-published-notice-79413f0dcac6d678": {
+      "sha256": "79413f0dcac6d6788f6f2461342e06b2d9b80d2fc8ff469c8bf1b1a574a0c759",
+      "sources": [
+        "com.google.firebase:firebase-crashlytics-ndk:20.1.1 / firebase-crashlytics-ndk-20.1.1.aar!/third_party_licenses.txt"
       ]
     },
     "Android-published-notice-809fa1ed21450f59": {
@@ -4028,7 +4035,7 @@
     "Android-published-notice-ac63c586da5581e1": {
       "sha256": "ac63c586da5581e12893509eb9f81dc1267805367bb8212e8a0e64cae541c9ab",
       "sources": [
-        "com.google.firebase:firebase-crashlytics:20.0.6 / firebase-crashlytics-20.0.6.aar!/third_party_licenses.txt"
+        "com.google.firebase:firebase-crashlytics:20.1.1 / firebase-crashlytics-20.1.1.aar!/third_party_licenses.txt"
       ]
     },
     "Android-published-notice-bbc5cb91e1d3001b": {
@@ -4066,7 +4073,7 @@
     "Apple-source-notice-40044381257b5b10": {
       "sha256": "40044381257b5b10f479cc408382dc92d4a73e521b6a0df9c707647ab146dfcb",
       "sources": [
-        "https://github.com/firebase/firebase-ios-sdk/blob/42e81d245e30e49ea6a5830cf2842d44a1591270/scripts/third_party/travis/LICENSE"
+        "https://github.com/firebase/firebase-ios-sdk/blob/42cf1417c51c5e3bfbae5d3ab89b778f8fdc4bb8/scripts/third_party/travis/LICENSE"
       ]
     },
     "Apple-source-notice-41b499c2cfdff095": {
@@ -4078,25 +4085,25 @@
     "Apple-source-notice-4340368262b9b78d": {
       "sha256": "4340368262b9b78debc79678618b8d6cfc48abe6d98572883b9b8dbf301ae146",
       "sources": [
-        "https://github.com/firebase/firebase-ios-sdk/blob/42e81d245e30e49ea6a5830cf2842d44a1591270/Firestore/third_party/nlohmann_json/LICENSE.MIT"
+        "https://github.com/firebase/firebase-ios-sdk/blob/42cf1417c51c5e3bfbae5d3ab89b778f8fdc4bb8/Firestore/third_party/nlohmann_json/LICENSE.MIT"
       ]
     },
     "Apple-source-notice-50b21a92f4f7ced3": {
       "sha256": "50b21a92f4f7ced3432d8d8cdd9f6b7097c1487b77c9bedf771fa703259089ca",
       "sources": [
-        "https://github.com/firebase/firebase-ios-sdk/blob/42e81d245e30e49ea6a5830cf2842d44a1591270/Crashlytics/LICENSE"
+        "https://github.com/firebase/firebase-ios-sdk/blob/42cf1417c51c5e3bfbae5d3ab89b778f8fdc4bb8/Crashlytics/LICENSE"
       ]
     },
     "Apple-source-notice-5b7152f7e06b0967": {
       "sha256": "5b7152f7e06b096780038a8e088bfa90289c35365f14131423bbbd8fbe5207c5",
       "sources": [
-        "https://github.com/firebase/firebase-ios-sdk/blob/42e81d245e30e49ea6a5830cf2842d44a1591270/FirebaseDatabase/Sources/third_party/FImmutableSortedDictionary/LICENSE"
+        "https://github.com/firebase/firebase-ios-sdk/blob/42cf1417c51c5e3bfbae5d3ab89b778f8fdc4bb8/FirebaseDatabase/Sources/third_party/FImmutableSortedDictionary/LICENSE"
       ]
     },
     "Apple-source-notice-770af8291f708538": {
       "sha256": "770af8291f708538d8ff885a0bbc4e045cd700531741c4f99528d435c14d7f55",
       "sources": [
-        "https://github.com/firebase/firebase-ios-sdk/blob/42e81d245e30e49ea6a5830cf2842d44a1591270/FirebaseSharedSwift/Sources/third_party/FirebaseDataEncoder/LICENSE"
+        "https://github.com/firebase/firebase-ios-sdk/blob/42cf1417c51c5e3bfbae5d3ab89b778f8fdc4bb8/FirebaseSharedSwift/Sources/third_party/FirebaseDataEncoder/LICENSE"
       ]
     },
     "Apple-source-notice-9c6479123f32a1ed": {
@@ -4108,7 +4115,7 @@
     "Apple-source-notice-a1d9b397a3726576": {
       "sha256": "a1d9b397a37265763006b2981b2202c941b58c5261adb4cf8db10de7a6b44be9",
       "sources": [
-        "https://github.com/firebase/firebase-ios-sdk/blob/42e81d245e30e49ea6a5830cf2842d44a1591270/FirebaseDatabase/Sources/third_party/SocketRocket/LICENSE"
+        "https://github.com/firebase/firebase-ios-sdk/blob/42cf1417c51c5e3bfbae5d3ab89b778f8fdc4bb8/FirebaseDatabase/Sources/third_party/SocketRocket/LICENSE"
       ]
     },
     "Apple-source-notice-aae45d67e80192ea": {
@@ -4133,7 +4140,7 @@
     "Apple-source-notice-cb5aedb296c5246d": {
       "sha256": "cb5aedb296c5246d1f22e9099f925a65146f9f0d6b4eebba97fd27a6cdbbab2d",
       "sources": [
-        "https://github.com/firebase/firebase-ios-sdk/blob/42e81d245e30e49ea6a5830cf2842d44a1591270/Crashlytics/third_party/libunwind/LICENSE"
+        "https://github.com/firebase/firebase-ios-sdk/blob/42cf1417c51c5e3bfbae5d3ab89b778f8fdc4bb8/Crashlytics/third_party/libunwind/LICENSE"
       ]
     },
     "Apple-source-notice-ccc19f1da0798ed6": {
@@ -4146,9 +4153,9 @@
       "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
       "sources": [
         "https://github.com/google/app-check/blob/97f7d74dd0e8f3d0fe5fc75cc8957aa73bdc948a/LICENSE",
-        "https://github.com/firebase/firebase-ios-sdk/blob/42e81d245e30e49ea6a5830cf2842d44a1591270/LICENSE",
-        "https://github.com/googleads/google-ads-on-device-conversion-ios-sdk/blob/dc39082d8881109d35b94b1c122164c0e8d08a55/LICENSE",
-        "https://github.com/google/GoogleAppMeasurement/blob/144855f40d8668927f256a3045f7fdc4c3f4338b/LICENSE",
+        "https://github.com/firebase/firebase-ios-sdk/blob/42cf1417c51c5e3bfbae5d3ab89b778f8fdc4bb8/LICENSE",
+        "https://github.com/googleads/google-ads-on-device-conversion-ios-sdk/blob/0208e2681ec81f8a9c81084696f60fcce26cb7ee/LICENSE",
+        "https://github.com/google/GoogleAppMeasurement/blob/b8455dd2ff55cc269fda7a4f9eac6c1e3588c53f/LICENSE",
         "https://github.com/google/GoogleDataTransport/blob/ba3358d3c3dbae8ef230b58a46b97ad65e84e974/LICENSE",
         "https://github.com/google/gtm-session-fetcher/blob/724a52eea6329b7e12d3ad8300d76ca9f3895fcc/LICENSE",
         "https://github.com/google/interop-ios-for-google-sdks/blob/040d087ac2267d2ddd4cca36c757d1c6a05fdbfe/LICENSE",
@@ -4158,7 +4165,7 @@
     "Apple-source-notice-e25e9130c1669752": {
       "sha256": "e25e9130c16697529034ba88013a15bb38ab7c947daf17b0a14c12f932feb9b3",
       "sources": [
-        "https://github.com/firebase/firebase-ios-sdk/blob/42e81d245e30e49ea6a5830cf2842d44a1591270/FirebaseSharedSwift/LICENSE"
+        "https://github.com/firebase/firebase-ios-sdk/blob/42cf1417c51c5e3bfbae5d3ab89b778f8fdc4bb8/FirebaseSharedSwift/LICENSE"
       ]
     },
     "Apple-source-notice-e2f2fc8fe3faa7dc": {
@@ -4170,19 +4177,19 @@
     "Apple-source-notice-e5e9aa330f05975f": {
       "sha256": "e5e9aa330f05975f328422e8dcc7086f5a0258ecbcca1fc5f10f7aa20f5abbfe",
       "sources": [
-        "https://github.com/firebase/firebase-ios-sdk/blob/42e81d245e30e49ea6a5830cf2842d44a1591270/Firestore/LICENSE"
+        "https://github.com/firebase/firebase-ios-sdk/blob/42cf1417c51c5e3bfbae5d3ab89b778f8fdc4bb8/Firestore/LICENSE"
       ]
     },
     "Apple-source-notice-e7f0d8f3eda664d2": {
       "sha256": "e7f0d8f3eda664d20f94f653cf2d786988304e820ca59934a56902aaeb25ee41",
       "sources": [
-        "https://github.com/firebase/firebase-ios-sdk/blob/42e81d245e30e49ea6a5830cf2842d44a1591270/FirebaseDatabase/Sources/third_party/Wrap-leveldb/LICENSE"
+        "https://github.com/firebase/firebase-ios-sdk/blob/42cf1417c51c5e3bfbae5d3ab89b778f8fdc4bb8/FirebaseDatabase/Sources/third_party/Wrap-leveldb/LICENSE"
       ]
     },
     "Apple-source-notice-ffdbbd8acda68ce2": {
       "sha256": "ffdbbd8acda68ce2d41f096c09f029ca00de107cf6683f02d854bc921d7b846b",
       "sources": [
-        "https://github.com/firebase/firebase-ios-sdk/blob/42e81d245e30e49ea6a5830cf2842d44a1591270/FirebaseDatabase/LICENSE"
+        "https://github.com/firebase/firebase-ios-sdk/blob/42cf1417c51c5e3bfbae5d3ab89b778f8fdc4bb8/FirebaseDatabase/LICENSE"
       ]
     },
     "Flutter-engine-composite": {
