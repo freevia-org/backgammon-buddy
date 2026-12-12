@@ -401,6 +401,10 @@ jobs:
         run: rm -f app/android/freevia-backgammon-buddy-upload.jks app/android/key.properties
 
       - name: Upload Android dependency evidence
+        # Preserve the resolved module/artifact evidence even when the
+        # notice freshness check above detects a dependency change. That
+        # evidence is required to review and refresh native license notices.
+        if: always() && hashFiles('app/build/mobile-dependencies/android/**') != ''
         uses: actions/upload-artifact@v7
         with:
           name: aigammon-android-dependencies-${{ github.run_number }}
