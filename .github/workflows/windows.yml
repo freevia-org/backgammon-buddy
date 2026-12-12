@@ -115,12 +115,17 @@ jobs:
           tenant-id: ${{ secrets.AZURE_TENANT_ID }}
           subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
 
-      - name: Install Azure Artifact Signing client tools
+      - name: Install Azure Artifact Signing client (NuGet)
         if: ${{ inputs.sign_windows && github.ref == 'refs/heads/master' }}
         shell: pwsh
+        # winget's source index is unreliable on hosted runners, so take the
+        # pinned dlib from NuGet (nuget.exe is set up earlier in this job).
         run: |
-          winget install --exact --id Microsoft.Azure.ArtifactSigningClientTools --silent --disable-interactivity --accept-package-agreements --accept-source-agreements
-          if ($LASTEXITCODE -ne 0) { throw "Could not install Microsoft.Azure.ArtifactSigningClientTools." }
+          nuget install Microsoft.ArtifactSigning.Client -Version 1.0.151 -OutputDirectory "$env:RUNNER_TEMP/artifact-signing" -NonInteractive
+          if ($LASTEXITCODE -ne 0) { throw "Could not install Microsoft.ArtifactSigning.Client." }
+          $dlib = Get-ChildItem "$env:RUNNER_TEMP/artifact-signing" -Recurse -Filter Azure.CodeSigning.Dlib.dll | Where-Object { $_.FullName -match '[\\/]x64[\\/]' } | Select-Object -First 1
+          if (-not $dlib) { throw "Azure.CodeSigning.Dlib.dll (x64) not found in the NuGet package." }
+          "ARTIFACT_SIGNING_DLIB=$($dlib.FullName)" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
 
       - name: Sign Windows app and engine binaries
         if: ${{ inputs.sign_windows && github.ref == 'refs/heads/master' }}
@@ -128,7 +133,7 @@ jobs:
         run: |
           $releaseDir = 'b/app/build/windows/x64/runner/Release'
           $files = @('aigammon_app.exe', 'aigammon_engine.dll', 'libbuddy_gnubg.dll') | ForEach-Object { Join-Path $releaseDir $_ }
-          ./b/tool/signing/Invoke-WindowsArtifactSigning.ps1 -Files $files
+          ./b/tool/signing/Invoke-WindowsArtifactSigning.ps1 -Files $files -DlibPath $env:ARTIFACT_SIGNING_DLIB
 
       - name: Package portable Windows app
         shell: pwsh
