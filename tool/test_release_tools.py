@@ -93,6 +93,7 @@ class ReleaseToolsTest(unittest.TestCase):
     def test_store_export_is_local_and_xml_escapes_name(self):
         result = export_options(self.profile(), 'app-store-connect')
         self.assertEqual(result['destination'], 'export')
+        self.assertIs(result['manageAppVersionAndBuildNumber'], False)
         self.assertEqual(plistlib.loads(plistlib.dumps(result)), result)
 
     def test_store_rejects_adhoc_and_development_profile(self):

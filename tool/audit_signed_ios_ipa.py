@@ -38,8 +38,11 @@ def verify_version(info, pubspec):
                          pubspec, re.MULTILINE)
     if len(matches) != 1:
         raise ValueError('Expected one release version+build in pubspec.yaml')
-    if (str(info['CFBundleShortVersionString']), str(info['CFBundleVersion'])) != matches[0]:
-        raise ValueError('IPA version/build does not match pubspec.yaml')
+    actual = (str(info['CFBundleShortVersionString']), str(info['CFBundleVersion']))
+    expected = matches[0]
+    if actual != expected:
+        raise ValueError(f'IPA version/build {actual[0]} ({actual[1]}) does not match '
+                         f'pubspec.yaml {expected[0]} ({expected[1]})')
 
 
 def main():
