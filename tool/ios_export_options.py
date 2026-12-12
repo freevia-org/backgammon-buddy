@@ -28,7 +28,8 @@ def export_options(profile, method, now=None):
     devices = profile.get('ProvisionedDevices', [])
     if bool(devices) != (method == 'ad-hoc'):
         raise AssertionError('Profile does not match export method')
-    return {'method': method, 'destination': 'export', 'signingStyle': 'manual',
+    return {'method': method, 'destination': 'export',
+            'manageAppVersionAndBuildNumber': False, 'signingStyle': 'manual',
             'teamID': team, 'signingCertificate': 'Apple Distribution',
             'provisioningProfiles': {BUNDLE: profile['Name']}, 'stripSwiftSymbols': True}
 
