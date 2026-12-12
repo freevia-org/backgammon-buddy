@@ -12,10 +12,13 @@ The Firebase dependency refresh in PR #147 aligns FlutterFire Firebase Core
 4.15.2 with Android Firebase BoM 34.19.0 and Apple Firebase SDK 12.19.3. The
 manifest and offline notice assets record the refreshed resolved versions,
 artifact hashes and embedded Android notices. PR #147 validation includes an
-Android build and Gradle inventory on commit `f061c0a`; that local APK is a
-debug validation artifact, not a signed release. Its Mac iOS evidence run is
-recorded in PR #147. The October workflow references in the original inventory
-documentation were historical and do not describe the current resolution.
+Android debug and release-mode build plus a Gradle inventory on commit
+`f061c0a`. The local release-mode APK passed 16 KB alignment preflight and
+contains the Firebase native libraries. Both local APKs use the debug signing
+key and validation-only Firebase values; neither is publishable. The Mac iOS
+evidence run is recorded in PR #147. The October workflow references in the
+original inventory documentation were historical and do not describe the
+current resolution.
 
 `texts/` contains byte-preserved, SHA-256-named upstream license and notice
 texts. The Android entries preserve notices embedded in resolved AAR/JAR files,
