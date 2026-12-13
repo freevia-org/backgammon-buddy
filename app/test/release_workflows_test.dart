@@ -123,7 +123,7 @@ void main() {
     final ios = workflow('ios');
     expect(ios, contains("inputs.runner == 'macmini'"));
     expect(ios, contains("'backgammon-buddy-macmini'"));
-    expect(ios, contains("'macos-26'"));
+    expect(ios, contains("'xcode-27'"));
   });
 
   test('Freevia mobile identity agrees across builds and signing validation', () {
@@ -153,7 +153,7 @@ void main() {
     final source = workflow('ios');
     // Dedicated pinned image and pinned Xcode avoid silent image drift.
     expect(source, contains("runs-on: \${{ inputs.runner == 'macmini'"));
-    expect(source, contains("|| 'macos-26' }}"));
+    expect(source, contains("|| 'xcode-27' }}"));
     expect(source, contains('DEVELOPER_DIR:'));
     expect(source, contains('Selected Xcode developer directory is missing'));
     expect(source, contains('Expected Xcode \$XCODE_VERSION, found'));
