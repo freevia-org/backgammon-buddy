@@ -16,7 +16,7 @@ dependencies:
   flutter_localizations:
     sdk: flutter
   package_info_plus: ^10.2.2
-  intl: any
+  intl: 0.20.3
   http: ^1.6.0
   flutter_riverpod: ^2.5.1
   path: ^1.9.0
@@ -41,10 +41,10 @@ dependencies:
     path: ../packages/online_client
   lan_play:
     path: ../packages/lan_play
-  firebase_core: ^4.15.1
-  firebase_analytics: ^12.6.1
-  firebase_performance: ^0.11.7
-  firebase_crashlytics: ^5.4.1
+  firebase_core: ^5.2.0
+  firebase_analytics: ^13.1.0
+  firebase_performance: ^0.12.2
+  firebase_crashlytics: ^6.1.0
   # Firebase refresh credentials are bearer tokens. Keep them in the platform
   # key store rather than the app's restorable SQLite history database.
   flutter_secure_storage: ^11.2.0
