@@ -38,7 +38,6 @@
   "tutorMatchAwareCubeAdvice": "Förslag om dubbla, ta eller släpp utifrån matchställningen",
   "tutorTryMoveFirst": "Prova ett drag först",
   "tutorStageBeforeHints": "Lägg ditt drag innan tipsen eller betyget visas",
-  "tutorStaticEstimateNote": "Snabb statisk uppskattning (0-ply, utan simuleringar); kommentarerna beskriver förändringar på brädet och möjliga svar, inte vad som säkert händer sedan.",
   "tutorWhatToWatchNext": "Vad du ska hålla utkik efter härnäst",
   "tutorMoreBoardDetails": "Fler detaljer om brädet",
   "tutorEstimatesAndHowTheyWork": "Uppskattningar och hur de fungerar",

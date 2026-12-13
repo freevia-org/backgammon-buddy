@@ -38,7 +38,6 @@
   "tutorMatchAwareCubeAdvice": "Forslag om at doble, tage eller passe ud fra matchstillingen",
   "tutorTryMoveFirst": "Prøv et træk først",
   "tutorStageBeforeHints": "Spil dit aktuelle træk, før hints eller vurderingen vises",
-  "tutorStaticEstimateNote": "Hurtig statisk vurdering (0 ply, ingen rollouts); noterne beskriver ændringer på brættet og mulige svar, ikke hvad der med sikkerhed sker bagefter.",
   "tutorWhatToWatchNext": "Hvad du skal holde øje med",
   "tutorMoreBoardDetails": "Flere detaljer om brættet",
   "tutorEstimatesAndHowTheyWork": "Vurderinger og hvordan de fungerer",

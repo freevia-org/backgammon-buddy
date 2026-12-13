@@ -132,10 +132,6 @@ class AppLocalizationsEs extends AppLocalizations {
       'Prepara tu jugada antes de mostrar las pistas o su valoración';
 
   @override
-  String get tutorStaticEstimateNote =>
-      'Estimación estática rápida (0-ply, sin simulaciones); las notas describen cambios en el tablero y posibles respuestas, no garantizan lo que sucederá.';
-
-  @override
   String get tutorWhatToWatchNext => 'En qué fijarte a continuación';
 
   @override

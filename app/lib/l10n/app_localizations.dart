@@ -378,12 +378,6 @@ abstract class AppLocalizations {
   /// **'Stage your current play before revealing hints or its grade'**
   String get tutorStageBeforeHints;
 
-  /// No description provided for @tutorStaticEstimateNote.
-  ///
-  /// In en, this message translates to:
-  /// **'Quick static estimate (0-ply, no rollouts); notes describe board changes and possible replies, not a promise of what happens next.'**
-  String get tutorStaticEstimateNote;
-
   /// No description provided for @tutorWhatToWatchNext.
   ///
   /// In en, this message translates to:

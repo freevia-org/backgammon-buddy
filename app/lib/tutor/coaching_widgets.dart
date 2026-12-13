@@ -160,11 +160,6 @@ class MoveExplanationView extends StatelessWidget {
           const SizedBox(height: 8),
           Text(comparison),
         ],
-        const SizedBox(height: 8),
-        Text(
-          l10n.tutorStaticEstimateNote,
-          style: Theme.of(context).textTheme.bodySmall,
-        ),
         const SizedBox(height: 12),
         Text(
           l10n.tutorWhatToWatchNext,

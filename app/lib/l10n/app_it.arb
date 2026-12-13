@@ -38,7 +38,6 @@
   "tutorMatchAwareCubeAdvice": "Consigli su raddoppio, accettazione e rifiuto in base al punteggio della partita",
   "tutorTryMoveFirst": "Prova prima una mossa",
   "tutorStageBeforeHints": "Prova la tua mossa prima di mostrare i suggerimenti o il voto",
-  "tutorStaticEstimateNote": "Stima statica rapida (0-ply, senza simulazioni); le note descrivono cambiamenti sulla tavola e possibili risposte, non prevedono con certezza cosa accadrà.",
   "tutorWhatToWatchNext": "Cosa osservare alla prossima mossa",
   "tutorMoreBoardDetails": "Altri dettagli sulla tavola",
   "tutorEstimatesAndHowTheyWork": "Le stime e il loro funzionamento",

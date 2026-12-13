@@ -132,10 +132,6 @@ class AppLocalizationsBg extends AppLocalizations {
       'Изпълнете текущия си ход, преди да покажете подсказките или оценката му';
 
   @override
-  String get tutorStaticEstimateNote =>
-      'Бърза статична оценка (0 хода напред, без симулации); бележките описват промените по дъската и възможните отговори, а не гарантират какво ще се случи.';
-
-  @override
   String get tutorWhatToWatchNext => 'Какво да следите след това';
 
   @override

@@ -131,10 +131,6 @@ class AppLocalizationsUk extends AppLocalizations {
       'Підготуй свій хід, перш ніж показувати підказки чи оцінку';
 
   @override
-  String get tutorStaticEstimateNote =>
-      'Швидка статична оцінка (0-ply, без симуляцій); нотатки описують зміни на дошці та можливі відповіді, а не гарантують подальший розвиток подій.';
-
-  @override
   String get tutorWhatToWatchNext => 'На що звернути увагу далі';
 
   @override

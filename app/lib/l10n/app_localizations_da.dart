@@ -131,10 +131,6 @@ class AppLocalizationsDa extends AppLocalizations {
       'Spil dit aktuelle træk, før hints eller vurderingen vises';
 
   @override
-  String get tutorStaticEstimateNote =>
-      'Hurtig statisk vurdering (0 ply, ingen rollouts); noterne beskriver ændringer på brættet og mulige svar, ikke hvad der med sikkerhed sker bagefter.';
-
-  @override
   String get tutorWhatToWatchNext => 'Hvad du skal holde øje med';
 
   @override

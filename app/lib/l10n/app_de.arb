@@ -38,7 +38,6 @@
   "tutorMatchAwareCubeAdvice": "Matchstandbezogene Empfehlungen zu Doppeln, Annehmen und Passen",
   "tutorTryMoveFirst": "Zug zuerst selbst versuchen",
   "tutorStageBeforeHints": "Führe deinen aktuellen Zug aus, bevor Hinweise oder die Bewertung angezeigt werden",
-  "tutorStaticEstimateNote": "Schnelle statische Bewertung (0 Halbzüge, keine Simulationen); die Hinweise beschreiben Brettänderungen und mögliche Antworten, nicht den sicheren weiteren Verlauf.",
   "tutorWhatToWatchNext": "Worauf du als Nächstes achten solltest",
   "tutorMoreBoardDetails": "Weitere Brettdetails",
   "tutorEstimatesAndHowTheyWork": "Bewertungen und ihre Funktionsweise",

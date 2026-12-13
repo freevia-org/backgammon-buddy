@@ -131,10 +131,6 @@ class AppLocalizationsFi extends AppLocalizations {
       'Tee nykyinen siirtosi ennen vinkkien tai arvion näyttämistä';
 
   @override
-  String get tutorStaticEstimateNote =>
-      'Nopea staattinen arvio (0 siirtoa eteenpäin, ei simulaatioita); huomautukset kuvaavat laudan muutoksia ja mahdollisia vastauksia, eivät lupaa tulevasta.';
-
-  @override
   String get tutorWhatToWatchNext => 'Mitä kannattaa seurata seuraavaksi';
 
   @override

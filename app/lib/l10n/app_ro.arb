@@ -38,7 +38,6 @@
   "tutorMatchAwareCubeAdvice": "Sugestii de dublare, acceptare și renunțare în funcție de scorul meciului",
   "tutorTryMoveFirst": "Încearcă mai întâi o mutare",
   "tutorStageBeforeHints": "Încearcă mutarea înainte să afișezi sugestiile sau evaluarea",
-  "tutorStaticEstimateNote": "Estimare statică rapidă (0-ply, fără simulări); notele descriu schimbările de pe tablă și răspunsurile posibile, nu garantează ce se va întâmpla.",
   "tutorWhatToWatchNext": "La ce să fii atent în continuare",
   "tutorMoreBoardDetails": "Mai multe detalii despre tablă",
   "tutorEstimatesAndHowTheyWork": "Estimări și cum funcționează",

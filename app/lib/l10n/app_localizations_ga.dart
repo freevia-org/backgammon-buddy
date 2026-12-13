@@ -133,10 +133,6 @@ class AppLocalizationsGa extends AppLocalizations {
       'Bain triail as do ghluaiseacht sula dtaispeántar leideanna nó an grád uirthi';
 
   @override
-  String get tutorStaticEstimateNote =>
-      'Meastachán tapa statach (0-ply, gan insamhaltaí); déanann na nótaí cur síos ar athruithe ar an gclár agus ar fhreagraí féideartha, ní ráthaíonn siad cad a tharlóidh.';
-
-  @override
   String get tutorWhatToWatchNext =>
       'Cad ba cheart a thabhairt faoi deara anois';
 

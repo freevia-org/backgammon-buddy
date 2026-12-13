@@ -131,10 +131,6 @@ class AppLocalizationsPl extends AppLocalizations {
       'Wypróbuj swój ruch, zanim pokażemy podpowiedzi lub ocenę';
 
   @override
-  String get tutorStaticEstimateNote =>
-      'Szybka ocena statyczna (0-ply, bez symulacji); uwagi opisują zmiany na planszy i możliwe odpowiedzi, a nie gwarantują dalszego przebiegu.';
-
-  @override
   String get tutorWhatToWatchNext =>
       'Na co zwrócić uwagę w następnej kolejności';
 

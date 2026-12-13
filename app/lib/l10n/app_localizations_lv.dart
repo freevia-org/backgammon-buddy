@@ -132,10 +132,6 @@ class AppLocalizationsLv extends AppLocalizations {
       'Izmēģini savu gājienu, pirms tiek rādīti ieteikumi vai vērtējums';
 
   @override
-  String get tutorStaticEstimateNote =>
-      'Ātrs statisks novērtējums (0-ply, bez simulācijām); piezīmes apraksta izmaiņas uz galdiņa un iespējamās atbildes, nevis garantē nākamo notikumu.';
-
-  @override
   String get tutorWhatToWatchNext => 'Kam pievērst uzmanību nākamajā gājienā';
 
   @override

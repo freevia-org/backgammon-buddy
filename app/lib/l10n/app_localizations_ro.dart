@@ -132,10 +132,6 @@ class AppLocalizationsRo extends AppLocalizations {
       'Încearcă mutarea înainte să afișezi sugestiile sau evaluarea';
 
   @override
-  String get tutorStaticEstimateNote =>
-      'Estimare statică rapidă (0-ply, fără simulări); notele descriu schimbările de pe tablă și răspunsurile posibile, nu garantează ce se va întâmpla.';
-
-  @override
   String get tutorWhatToWatchNext => 'La ce să fii atent în continuare';
 
   @override

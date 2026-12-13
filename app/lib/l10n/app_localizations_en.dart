@@ -131,10 +131,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Stage your current play before revealing hints or its grade';
 
   @override
-  String get tutorStaticEstimateNote =>
-      'Quick static estimate (0-ply, no rollouts); notes describe board changes and possible replies, not a promise of what happens next.';
-
-  @override
   String get tutorWhatToWatchNext => 'What to watch next';
 
   @override

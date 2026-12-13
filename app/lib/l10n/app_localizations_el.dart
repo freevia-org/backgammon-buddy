@@ -132,10 +132,6 @@ class AppLocalizationsEl extends AppLocalizations {
       'Δοκιμάστε την κίνησή σας πριν εμφανιστούν οι υποδείξεις ή η αξιολόγησή της';
 
   @override
-  String get tutorStaticEstimateNote =>
-      'Γρήγορη στατική εκτίμηση (0-ply, χωρίς προσομοιώσεις). Οι σημειώσεις περιγράφουν αλλαγές στη σκακιέρα και πιθανές απαντήσεις, όχι βεβαιότητες για την εξέλιξη.';
-
-  @override
   String get tutorWhatToWatchNext => 'Τι να προσέξετε στη συνέχεια';
 
   @override

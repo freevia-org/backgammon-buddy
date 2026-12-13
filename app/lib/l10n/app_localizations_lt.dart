@@ -130,10 +130,6 @@ class AppLocalizationsLt extends AppLocalizations {
       'Išbandyk savo ėjimą prieš rodant patarimus ar jo įvertinimą';
 
   @override
-  String get tutorStaticEstimateNote =>
-      'Greitas statinis įvertis (0-ply, be simuliacijų); pastabose aprašomi lentos pokyčiai ir galimi atsakomieji ėjimai, o ne garantuojama, kas nutiks toliau.';
-
-  @override
   String get tutorWhatToWatchNext => 'Į ką atkreipti dėmesį toliau';
 
   @override

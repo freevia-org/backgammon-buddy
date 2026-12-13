@@ -38,7 +38,6 @@
   "tutorMatchAwareCubeAdvice": "Odporúčania na zdvojenie, prijatie a vzdanie s ohľadom na skóre zápasu",
   "tutorTryMoveFirst": "Najprv skús ťah",
   "tutorStageBeforeHints": "Priprav svoj ťah pred zobrazením rád alebo známky",
-  "tutorStaticEstimateNote": "Rýchly statický odhad (0-ply, bez rolloutov); poznámky opisujú zmeny na šachovnici a možné odpovede, nie to, čo sa určite stane.",
   "tutorWhatToWatchNext": "Čo sledovať ďalej",
   "tutorMoreBoardDetails": "Viac podrobností o šachovnici",
   "tutorEstimatesAndHowTheyWork": "Odhady a ich fungovanie",

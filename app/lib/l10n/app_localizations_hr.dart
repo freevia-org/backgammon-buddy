@@ -131,10 +131,6 @@ class AppLocalizationsHr extends AppLocalizations {
       'Odigrajte trenutačni potez prije prikaza savjeta ili njegove ocjene';
 
   @override
-  String get tutorStaticEstimateNote =>
-      'Brza statička procjena (0 poteza unaprijed, bez simulacija); bilješke opisuju promjene na ploči i moguće odgovore, a ne jamče što će se sljedeće dogoditi.';
-
-  @override
   String get tutorWhatToWatchNext => 'Na što obratiti pozornost';
 
   @override

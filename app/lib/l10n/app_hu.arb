@@ -38,7 +38,6 @@
   "tutorMatchAwareCubeAdvice": "A mérkőzés állását figyelembe vevő duplázási, elfogadási és passzolási javaslatok",
   "tutorTryMoveFirst": "Előbb próbáld ki a lépést",
   "tutorStageBeforeHints": "Próbáld ki a lépésedet, mielőtt megjelennek a tippek vagy az értékelés",
-  "tutorStaticEstimateNote": "Gyors, statikus becslés (0-ply, rollout nélkül); a megjegyzések a táblán történő változásokat és lehetséges válaszokat írják le, nem biztos jövőbeli kimenetelt.",
   "tutorWhatToWatchNext": "Mire figyelj a következő lépésben",
   "tutorMoreBoardDetails": "További részletek a tábláról",
   "tutorEstimatesAndHowTheyWork": "A becslések működése",
