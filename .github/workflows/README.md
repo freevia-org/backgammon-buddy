@@ -46,8 +46,8 @@ Linux and Windows runners when their listeners and capacity controller are
 healthy. Android release builds use the same hosted-by-default selection. The
 manually dispatched Windows release build uses GitHub-hosted Windows; the
 privacy-cleanup workflow remains on I5. iOS builds default to the Mac mini with
-Xcode 27.2 and can select the pinned GitHub-hosted `macos-26` image with Xcode
-26.6 as a fallback.
+Xcode 27.2 and can select GitHub-hosted `xcode-27`, pinned to Xcode 27.2, as a
+fallback. Both options meet the iOS 27 SDK requirement for App Store exports.
 
 ## Distribution is gated on CI
 
@@ -163,8 +163,8 @@ APK bundles them automatically. No CI work is needed for nets.
 
 ## `ios.yml` — how it builds
 
-Runs on the Mac mini with Xcode **27.2** by default, or on the pinned
-`macos-26` image with Xcode **26.6** when `runner: hosted` is selected
+Runs on the Mac mini with Xcode **27.2** by default, or on GitHub-hosted
+`xcode-27` with Xcode **27.2** when `runner: hosted` is selected
 (`XCODE_VERSION` in `ios.yml`; Rust cross-compilation to `aarch64-apple-ios`
 and the Xcode build both need macOS). Bump the image and Xcode together.
 
