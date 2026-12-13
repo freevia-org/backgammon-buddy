@@ -132,10 +132,6 @@ class AppLocalizationsNl extends AppLocalizations {
       'Speel je huidige zet voordat hints of de beoordeling worden getoond';
 
   @override
-  String get tutorStaticEstimateNote =>
-      'Ruwe statische schatting (0 ply, zonder rollouts); de opmerkingen beschrijven bordveranderingen en mogelijke antwoorden, geen belofte over wat er daarna gebeurt.';
-
-  @override
   String get tutorWhatToWatchNext => 'Waar je hierna op moet letten';
 
   @override

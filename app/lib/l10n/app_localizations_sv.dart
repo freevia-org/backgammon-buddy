@@ -131,10 +131,6 @@ class AppLocalizationsSv extends AppLocalizations {
       'Lägg ditt drag innan tipsen eller betyget visas';
 
   @override
-  String get tutorStaticEstimateNote =>
-      'Snabb statisk uppskattning (0-ply, utan simuleringar); kommentarerna beskriver förändringar på brädet och möjliga svar, inte vad som säkert händer sedan.';
-
-  @override
   String get tutorWhatToWatchNext => 'Vad du ska hålla utkik efter härnäst';
 
   @override

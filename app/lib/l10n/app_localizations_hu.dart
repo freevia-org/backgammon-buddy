@@ -132,10 +132,6 @@ class AppLocalizationsHu extends AppLocalizations {
       'Próbáld ki a lépésedet, mielőtt megjelennek a tippek vagy az értékelés';
 
   @override
-  String get tutorStaticEstimateNote =>
-      'Gyors, statikus becslés (0-ply, rollout nélkül); a megjegyzések a táblán történő változásokat és lehetséges válaszokat írják le, nem biztos jövőbeli kimenetelt.';
-
-  @override
   String get tutorWhatToWatchNext => 'Mire figyelj a következő lépésben';
 
   @override

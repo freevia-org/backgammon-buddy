@@ -38,7 +38,6 @@
   "tutorMatchAwareCubeAdvice": "Advies over verdubbelen, aannemen en passen op basis van de matchscore",
   "tutorTryMoveFirst": "Probeer eerst een zet",
   "tutorStageBeforeHints": "Speel je huidige zet voordat hints of de beoordeling worden getoond",
-  "tutorStaticEstimateNote": "Ruwe statische schatting (0 ply, zonder rollouts); de opmerkingen beschrijven bordveranderingen en mogelijke antwoorden, geen belofte over wat er daarna gebeurt.",
   "tutorWhatToWatchNext": "Waar je hierna op moet letten",
   "tutorMoreBoardDetails": "Meer borddetails",
   "tutorEstimatesAndHowTheyWork": "Schattingen en hoe ze werken",

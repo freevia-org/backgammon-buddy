@@ -131,10 +131,6 @@ class AppLocalizationsCs extends AppLocalizations {
       'Zahrajte svůj aktuální tah před zobrazením nápověd nebo jeho hodnocení';
 
   @override
-  String get tutorStaticEstimateNote =>
-      'Rychlý statický odhad (0 tahů dopředu, bez simulací); poznámky popisují změny na desce a možné odpovědi, nejde o záruku dalšího vývoje.';
-
-  @override
   String get tutorWhatToWatchNext => 'Na co se zaměřit dál';
 
   @override

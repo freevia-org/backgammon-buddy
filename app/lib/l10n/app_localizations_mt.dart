@@ -131,10 +131,6 @@ class AppLocalizationsMt extends AppLocalizations {
       'Ipprova l-mossa tiegħek qabel jintwerew il-ħjiel jew il-grad tagħha';
 
   @override
-  String get tutorStaticEstimateNote =>
-      'Stima statika ta’ malajr (0-ply, mingħajr simulazzjonijiet); in-noti jiddeskrivu bidliet fuq il-bord u tweġibiet possibbli, mhux wegħda ta’ x’se jiġri.';
-
-  @override
   String get tutorWhatToWatchNext => 'X’għandek tosserva wara';
 
   @override

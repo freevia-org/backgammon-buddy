@@ -38,7 +38,6 @@
   "tutorMatchAwareCubeAdvice": "Ieteikumi par dubultošanu, pieņemšanu un atteikšanos, ņemot vērā mača rezultātu",
   "tutorTryMoveFirst": "Vispirms izmēģini gājienu",
   "tutorStageBeforeHints": "Izmēģini savu gājienu, pirms tiek rādīti ieteikumi vai vērtējums",
-  "tutorStaticEstimateNote": "Ātrs statisks novērtējums (0-ply, bez simulācijām); piezīmes apraksta izmaiņas uz galdiņa un iespējamās atbildes, nevis garantē nākamo notikumu.",
   "tutorWhatToWatchNext": "Kam pievērst uzmanību nākamajā gājienā",
   "tutorMoreBoardDetails": "Papildu informācija par galdiņu",
   "tutorEstimatesAndHowTheyWork": "Novērtējumi un to darbība",

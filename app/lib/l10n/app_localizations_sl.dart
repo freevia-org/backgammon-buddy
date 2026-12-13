@@ -132,10 +132,6 @@ class AppLocalizationsSl extends AppLocalizations {
       'Pripravi svojo potezo, preden prikažeš namige ali oceno';
 
   @override
-  String get tutorStaticEstimateNote =>
-      'Hitra statična ocena (0-ply, brez simulacij); opombe opisujejo spremembe na igralni plošči in možne odgovore, ne zagotavljajo pa, kaj se bo zgodilo.';
-
-  @override
   String get tutorWhatToWatchNext => 'Na kaj bodi pozoren v nadaljevanju';
 
   @override

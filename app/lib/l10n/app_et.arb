@@ -38,7 +38,6 @@
   "tutorMatchAwareCubeAdvice": "Mänguseisu arvestavad soovitused kahekordistamiseks, võtmiseks ja loobumiseks",
   "tutorTryMoveFirst": "Proovi enne käiku",
   "tutorStageBeforeHints": "Tee praegune käik enne vihjete või hinnangu näitamist",
-  "tutorStaticEstimateNote": "Kiire staatiline hinnang (0 käiku ette, ilma simulatsioonideta); märkused kirjeldavad laual toimunud muutusi ja võimalikke vastuseid, mitte ei luba, mis järgmisena juhtub.",
   "tutorWhatToWatchNext": "Mida järgmisena jälgida",
   "tutorMoreBoardDetails": "Rohkem infot laua kohta",
   "tutorEstimatesAndHowTheyWork": "Hinnangud ja nende toimimine",

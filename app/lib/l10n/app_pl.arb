@@ -38,7 +38,6 @@
   "tutorMatchAwareCubeAdvice": "Sugestie podwojenia, przyjęcia lub pasowania uwzględniające wynik meczu",
   "tutorTryMoveFirst": "Najpierw wypróbuj ruch",
   "tutorStageBeforeHints": "Wypróbuj swój ruch, zanim pokażemy podpowiedzi lub ocenę",
-  "tutorStaticEstimateNote": "Szybka ocena statyczna (0-ply, bez symulacji); uwagi opisują zmiany na planszy i możliwe odpowiedzi, a nie gwarantują dalszego przebiegu.",
   "tutorWhatToWatchNext": "Na co zwrócić uwagę w następnej kolejności",
   "tutorMoreBoardDetails": "Więcej informacji o planszy",
   "tutorEstimatesAndHowTheyWork": "Oceny i sposób ich działania",

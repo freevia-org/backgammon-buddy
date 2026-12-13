@@ -131,10 +131,6 @@ class AppLocalizationsEt extends AppLocalizations {
       'Tee praegune käik enne vihjete või hinnangu näitamist';
 
   @override
-  String get tutorStaticEstimateNote =>
-      'Kiire staatiline hinnang (0 käiku ette, ilma simulatsioonideta); märkused kirjeldavad laual toimunud muutusi ja võimalikke vastuseid, mitte ei luba, mis järgmisena juhtub.';
-
-  @override
   String get tutorWhatToWatchNext => 'Mida järgmisena jälgida';
 
   @override

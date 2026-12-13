@@ -131,10 +131,6 @@ class AppLocalizationsTr extends AppLocalizations {
       'İpuçlarını veya notunu göstermeden önce hamleni hazırla';
 
   @override
-  String get tutorStaticEstimateNote =>
-      'Hızlı statik tahmin (0-ply, rollout olmadan); notlar tahtadaki değişiklikleri ve olası yanıtları açıklar, sonrasında ne olacağını garanti etmez.';
-
-  @override
   String get tutorWhatToWatchNext => 'Sırada nelere dikkat etmeli';
 
   @override

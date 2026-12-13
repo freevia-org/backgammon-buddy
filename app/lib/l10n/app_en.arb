@@ -38,7 +38,6 @@
   "tutorMatchAwareCubeAdvice": "Match-aware double, take, and pass suggestions",
   "tutorTryMoveFirst": "Try a move first",
   "tutorStageBeforeHints": "Stage your current play before revealing hints or its grade",
-  "tutorStaticEstimateNote": "Quick static estimate (0-ply, no rollouts); notes describe board changes and possible replies, not a promise of what happens next.",
   "tutorWhatToWatchNext": "What to watch next",
   "tutorMoreBoardDetails": "More board details",
   "tutorEstimatesAndHowTheyWork": "Estimates and how they work",

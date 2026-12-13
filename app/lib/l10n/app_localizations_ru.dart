@@ -131,10 +131,6 @@ class AppLocalizationsRu extends AppLocalizations {
       'Подготовь свой ход, прежде чем открыть подсказки или оценку';
 
   @override
-  String get tutorStaticEstimateNote =>
-      'Быстрая статическая оценка (0-ply, без симуляций); заметки описывают изменения на доске и возможные ответы, а не гарантируют дальнейший ход игры.';
-
-  @override
   String get tutorWhatToWatchNext => 'На что обратить внимание дальше';
 
   @override

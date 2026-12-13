@@ -174,7 +174,7 @@ void main() {
       expect(find.text('Strengthen your home board.'), findsOneWidget);
       expect(find.textContaining('closes an entry number'), findsOneWidget);
       expect(find.textContaining('60.0%'), findsNothing);
-      expect(find.textContaining('0-ply, no rollouts'), findsOneWidget);
+      expect(find.textContaining('0-ply'), findsNothing);
       expect(
         find.textContaining('Point numbers in the teaching notes'),
         findsNothing,
@@ -182,7 +182,8 @@ void main() {
       await tester.tap(find.text('Estimates and how they work'));
       await tester.pumpAndSettle();
       expect(find.textContaining('60.0%'), findsOneWidget);
-      expect(find.textContaining('0-ply'), findsNWidgets(2));
+      expect(find.textContaining('0-ply'), findsOneWidget);
+      expect(find.textContaining('static neural evaluation'), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
   );
@@ -222,28 +223,4 @@ void main() {
     expect(find.textContaining('anchor stays safe'), findsOneWidget);
   });
 
-  testWidgets(
-    'static estimate limits are visible without opening methodology',
-    (tester) async {
-      await tester.pumpWidget(
-        const MaterialApp(
-          home: Scaffold(
-            body: SingleChildScrollView(
-              child: MoveExplanationView(
-                explanation: MoveExplanation(
-                  verdict: 'A top choice for this position.',
-                  plan: 'Build a useful point.',
-                  observations: [],
-                  comparison: null,
-                  estimate: 'Engine estimate.',
-                ),
-              ),
-            ),
-          ),
-        ),
-      );
-      expect(find.textContaining('0-ply, no rollouts'), findsOneWidget);
-      expect(find.textContaining('methodology'), findsNothing);
-    },
-  );
 }

@@ -130,10 +130,6 @@ class AppLocalizationsSr extends AppLocalizations {
       'Pripremi potez pre prikazivanja saveta ili ocene';
 
   @override
-  String get tutorStaticEstimateNote =>
-      'Brza statička procena (0-ply, bez simulacija); beleške opisuju promene na tabli i moguće odgovore, a ne garantuju šta će se sledeće dogoditi.';
-
-  @override
   String get tutorWhatToWatchNext => 'Na šta da obratiš pažnju dalje';
 
   @override

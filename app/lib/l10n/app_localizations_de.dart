@@ -132,10 +132,6 @@ class AppLocalizationsDe extends AppLocalizations {
       'Führe deinen aktuellen Zug aus, bevor Hinweise oder die Bewertung angezeigt werden';
 
   @override
-  String get tutorStaticEstimateNote =>
-      'Schnelle statische Bewertung (0 Halbzüge, keine Simulationen); die Hinweise beschreiben Brettänderungen und mögliche Antworten, nicht den sicheren weiteren Verlauf.';
-
-  @override
   String get tutorWhatToWatchNext => 'Worauf du als Nächstes achten solltest';
 
   @override

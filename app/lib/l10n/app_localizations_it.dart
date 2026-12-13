@@ -132,10 +132,6 @@ class AppLocalizationsIt extends AppLocalizations {
       'Prova la tua mossa prima di mostrare i suggerimenti o il voto';
 
   @override
-  String get tutorStaticEstimateNote =>
-      'Stima statica rapida (0-ply, senza simulazioni); le note descrivono cambiamenti sulla tavola e possibili risposte, non prevedono con certezza cosa accadrà.';
-
-  @override
   String get tutorWhatToWatchNext => 'Cosa osservare alla prossima mossa';
 
   @override

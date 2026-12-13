@@ -131,10 +131,6 @@ class AppLocalizationsSk extends AppLocalizations {
       'Priprav svoj ťah pred zobrazením rád alebo známky';
 
   @override
-  String get tutorStaticEstimateNote =>
-      'Rýchly statický odhad (0-ply, bez rolloutov); poznámky opisujú zmeny na šachovnici a možné odpovede, nie to, čo sa určite stane.';
-
-  @override
   String get tutorWhatToWatchNext => 'Čo sledovať ďalej';
 
   @override

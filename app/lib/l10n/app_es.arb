@@ -38,7 +38,6 @@
   "tutorMatchAwareCubeAdvice": "Sugerencias de doblar, aceptar o pasar según el marcador de la partida",
   "tutorTryMoveFirst": "Prueba una jugada primero",
   "tutorStageBeforeHints": "Prepara tu jugada antes de mostrar las pistas o su valoración",
-  "tutorStaticEstimateNote": "Estimación estática rápida (0-ply, sin simulaciones); las notas describen cambios en el tablero y posibles respuestas, no garantizan lo que sucederá.",
   "tutorWhatToWatchNext": "En qué fijarte a continuación",
   "tutorMoreBoardDetails": "Más detalles del tablero",
   "tutorEstimatesAndHowTheyWork": "Estimaciones y cómo funcionan",

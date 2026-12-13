@@ -132,10 +132,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Jouez votre coup avant d’afficher les indices ou son évaluation';
 
   @override
-  String get tutorStaticEstimateNote =>
-      'Évaluation statique rapide (0 pli, sans simulations) ; les notes décrivent les changements du plateau et les réponses possibles, sans prédire la suite avec certitude.';
-
-  @override
   String get tutorWhatToWatchNext => 'À surveiller ensuite';
 
   @override
