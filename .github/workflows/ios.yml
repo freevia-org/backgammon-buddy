@@ -12,7 +12,7 @@ on:
         type: boolean
         default: false
       runner:
-        description: Choose the Mac mini or the hosted macOS 26 fallback
+        description: Choose the Mac mini or the hosted Xcode 27.2 runner
         type: choice
         options: [macmini, hosted]
         default: macmini
@@ -35,7 +35,7 @@ jobs:
     name: build .app + (gated) signed distribute
     # Explicit dispatch can test a branch on the Mac mini. Signing secrets
     # and distribution remain restricted to master below.
-    runs-on: ${{ inputs.runner == 'macmini' && github.event_name == 'workflow_dispatch' && 'backgammon-buddy-macmini' || 'macos-26' }}
+    runs-on: ${{ inputs.runner == 'macmini' && github.event_name == 'workflow_dispatch' && 'backgammon-buddy-macmini' || 'xcode-27' }}
     # The pinned Flutter iOS engine is built from source, then the release app
     # is archived and audited. Allow time for both engine and app builds plus
     # the optional CI/distribution gate.
@@ -44,17 +44,17 @@ jobs:
       # Supported by the locked FlutterFire SPM package; this app has no ads.
       # Select FirebaseAnalyticsCore instead of the identity/ad conversion product.
       FIREBASE_ANALYTICS_WITHOUT_ADID: 'true'
-      XCODE_VERSION: ${{ inputs.runner == 'macmini' && github.event_name == 'workflow_dispatch' && '27.2' || '26.6' }}
-      DEVELOPER_DIR: ${{ inputs.runner == 'macmini' && github.event_name == 'workflow_dispatch' && '/Applications/Xcode.app/Contents/Developer' || '/Applications/Xcode_26.6.app/Contents/Developer' }}
+      XCODE_VERSION: '27.2'
+      DEVELOPER_DIR: ${{ inputs.runner == 'macmini' && github.event_name == 'workflow_dispatch' && '/Applications/Xcode.app/Contents/Developer' || '/Applications/Xcode_27.2.app/Contents/Developer' }}
     steps:
       - name: Summarize runner selection
         env:
           REQUESTED_RUNNER: ${{ inputs.runner || 'macmini' }}
-          RESOLVED_RUNNER: ${{ inputs.runner == 'macmini' && github.event_name == 'workflow_dispatch' && 'backgammon-buddy-macmini' || 'macos-26' }}
+          RESOLVED_RUNNER: ${{ inputs.runner == 'macmini' && github.event_name == 'workflow_dispatch' && 'backgammon-buddy-macmini' || 'xcode-27' }}
           RUNNER_NAME: ${{ runner.name }}
           RUNNER_OS: ${{ runner.os }}
           RUNNER_ARCH: ${{ runner.arch }}
-          XCODE_VERSION: ${{ inputs.runner == 'macmini' && github.event_name == 'workflow_dispatch' && '27.2' || '26.6' }}
+          XCODE_VERSION: '27.2'
         run: |
           {
             echo '### iOS runner selection'
@@ -84,9 +84,9 @@ jobs:
             echo "BGB_BUILD_TEMP=$RUNNER_TEMP" >> "$GITHUB_ENV"
           fi
 
-      # Xcode 27.2 on the Mac mini exercises the SDK-stub overlay; the
-      # hosted fallback remains pinned to 26.6. Select the appropriate
-      # Xcode.app per process. DEVELOPER_DIR avoids changing global
+      # Xcode 27.2 on both the Mac mini and GitHub-hosted xcode-27 image
+      # exercises the SDK-stub overlay. Select the appropriate Xcode.app per
+      # process. DEVELOPER_DIR avoids changing global
       # xcode-select state on the persistent self-hosted runner.
       - name: Select Xcode ${{ env.XCODE_VERSION }}
         run: |
@@ -105,8 +105,8 @@ jobs:
           xcodebuild -version
 
       # Apple announced that uploads from April 2027 require the iOS 27 SDK.
-      # The hosted fallback is pinned to Xcode 26.6, so reject it for an App
-      # Store export before starting the expensive engine/app build.
+      # Reject any runner without Xcode 27 and the iOS 27 SDK before starting
+      # the expensive engine/app build.
       - name: Require Xcode 27 and iOS 27 SDK for App Store Connect
         if: inputs.export_method == 'app-store-connect'
         run: |
@@ -115,7 +115,7 @@ jobs:
           SDK_VERSION="$(xcrun --sdk iphoneos --show-sdk-version)"
           SDK_MAJOR="${SDK_VERSION%%.*}"
           if [ "$XCODE_MAJOR" -lt 27 ] || [ "$SDK_MAJOR" -lt 27 ]; then
-            echo "::error::App Store Connect exports require Xcode 27+ and iOS 27 SDK+. Selected Xcode $XCODE_VERSION with iOS SDK $SDK_VERSION. Choose the Mac mini runner."
+            echo "::error::App Store Connect exports require Xcode 27+ and iOS 27 SDK+. Selected Xcode $XCODE_VERSION with iOS SDK $SDK_VERSION. Choose the Mac mini or hosted Xcode 27 runner."
             exit 1
           fi
           echo "App Store Connect SDK preflight passed: Xcode $XCODE_VERSION, iOS SDK $SDK_VERSION" >> "$GITHUB_STEP_SUMMARY"
