@@ -7,7 +7,7 @@ environment:
   sdk: ^3.12.2
 
 dependencies:
-  crypto: ^3.0.7
+  crypto: ^3.0.8
   # iOS online API requests use Apple's URLSession via CupertinoClient; other
   # platforms continue using package:http's standard client.
   cupertino_http: ^3.1.0
